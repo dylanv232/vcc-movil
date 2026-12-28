@@ -1,0 +1,182 @@
+[
+  {
+    "nombre": "Rodrigo Andres Rojas Rojas",
+    "cargo": "Jefe de terreno",
+    "turno": "Turno B",
+    "nivel": 1
+  },
+  {
+    "nombre": "Angelica Puebla",
+    "cargo": "Líder Prevención",
+    "turno": "Turno 4x3",
+    "nivel": 1
+  },
+  {
+    "nombre": "Maximiliano Rojas",
+    "cargo": "Adm. Contrato",
+    "turno": "Turno 4x3",
+    "nivel": 1
+  },
+  {
+    "nombre": "Cristian Bustamante",
+    "cargo": "Jefe Terreno",
+    "turno": "Turno A",
+    "nivel": 2
+  },
+  {
+    "nombre": "Percy Gana Miller",
+    "cargo": "Supervisor",
+    "turno": "Turno B",
+    "nivel": 2
+  },
+  {
+    "nombre": "Sergio Rojas Higuera",
+    "cargo": "Supervisor",
+    "turno": "Turno B",
+    "nivel": 2
+  },
+  {
+    "nombre": "Dylan Vergara",
+    "cargo": "Supervisor",
+    "turno": "Turno A",
+    "nivel": 3
+  },
+  {
+    "nombre": "Edwin Campillay",
+    "cargo": "Supervisor",
+    "turno": "Turno A",
+    "nivel": 3
+  },
+  {
+    "nombre": "Javier Miranda Torres",
+    "cargo": "Asesor en prevencion",
+    "turno": "Turno B",
+    "nivel": 3
+  },
+  {
+    "nombre": "Maria jose Virhuez Oliden",
+    "cargo": "Supervisora",
+    "turno": "Turno B",
+    "nivel": 3
+  },
+  {
+    "nombre": "Aleksandar Vulinovic",
+    "cargo": "Prevencionista",
+    "turno": "Turno A",
+    "nivel": 4
+  },
+  {
+    "nombre": "Roberto Aravena Retamales",
+    "cargo": "Operador miniexcavadora",
+    "turno": "Turno B",
+    "nivel": 4
+  },
+  {
+    "nombre": "Osvaldo Howard",
+    "cargo": "Operador",
+    "turno": "Turno A",
+    "nivel": 5
+  },
+  {
+    "nombre": "Pedro Figueroa",
+    "cargo": "Operador",
+    "turno": "Turno A",
+    "nivel": 5
+  },
+  {
+    "nombre": "Diego Pérez Araos",
+    "cargo": "Rigger",
+    "turno": "Turno B",
+    "nivel": 5
+  },
+  {
+    "nombre": "Yehoshua Sepulveda Benavente",
+    "cargo": "Soldador 4G",
+    "turno": "Turno B",
+    "nivel": 5
+  },
+  {
+    "nombre": "Michael Rojas",
+    "cargo": "Rigger",
+    "turno": "Turno A",
+    "nivel": 6
+  },
+  {
+    "nombre": "Oscar Vielma",
+    "cargo": "Soldador",
+    "turno": "Turno A",
+    "nivel": 6
+  },
+  {
+    "nombre": "Patricio Rodriguez Vega",
+    "cargo": "Maestro primera",
+    "turno": "Turno B",
+    "nivel": 6
+  },
+  {
+    "nombre": "Patricio Rodriguez Vega",
+    "cargo": "Maestro primera",
+    "turno": "Turno B",
+    "nivel": 6
+  },
+  {
+    "nombre": "Matias Honores",
+    "cargo": "M-1",
+    "turno": "Turno A",
+    "nivel": 8
+  },
+  {
+    "nombre": "Rene Orellana",
+    "cargo": "M-1",
+    "turno": "Turno A",
+    "nivel": 8
+  },
+  {
+    "nombre": "Jimy Zuleta",
+    "cargo": "M-2",
+    "turno": "Turno A",
+    "nivel": 9
+  },
+  {
+    "nombre": "Juan Retamales",
+    "cargo": "M-2",
+    "turno": "Turno A",
+    "nivel": 9
+  },
+  {
+    "nombre": "Noe Zambrano",
+    "cargo": "M-2",
+    "turno": "Turno A",
+    "nivel": 9
+  },
+  {
+    "nombre": "Patricio Soto",
+    "cargo": "M-2",
+    "turno": "Turno A",
+    "nivel": 9
+  },
+  {
+    "nombre": "Antonio Perez Cortes",
+    "cargo": "Maestro segunda",
+    "turno": "Turno B",
+    "nivel": 9
+  },
+  {
+    "nombre": "Djorka Caqueo Soto",
+    "cargo": "Maestro segunda",
+    "turno": "Turno B",
+    "nivel": 9
+  },
+  {
+    "nombre": "Ivan Iribarren",
+    "cargo": "Maestro segunda",
+    "turno": "Turno B",
+    "nivel": 9
+  },
+  {
+    "nombre": "Jose Alegria Briones",
+    "cargo": "Maestro segunda",
+    "turno": "Turno B",
+    "nivel": 9
+  }
+]

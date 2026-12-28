@@ -1,0 +1,2184 @@
+[
+  {
+    "id": 1,
+    "title": "Segregación de área",
+    "backupId": null,
+    "risks": [
+      {
+        "id": 1,
+        "name": "Ingreso de personal no autorizado",
+        "controls": [
+          {
+            "id": 1,
+            "name": "Correcta segregación con cadenas y/o conos"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Interacción de labores",
+        "controls": [
+          {
+            "id": 1,
+            "name": "Correcta segregación con cadenas y/o conos"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Falta de identificación de responsable",
+        "controls": [
+          {
+            "id": 2,
+            "name": "Identificar con carteles y letreros"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Uso de herramientas manuales",
+    "backupId": null,
+    "risks": [
+      {
+        "id": 4,
+        "name": "Uso de herramientas en mal estado",
+        "controls": [
+          {
+            "id": 4,
+            "name": "Revisión de estado de herramienta y codificación de color"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Posibilidad de golpear o ser golpeado por herramienta",
+        "controls": [
+          {
+            "id": 6,
+            "name": "Atención al entorno"
+          },
+          {
+            "id": 12,
+            "name": "Uso de guantes antigolpe"
+          },
+          {
+            "id": 13,
+            "name": "Orden, aseo y despeje de área de trabajo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Traslado de personal a punto de trabajo",
+    "backupId": null,
+    "risks": [
+      {
+        "id": 8,
+        "name": "Colisión / Volcamiento",
+        "controls": [
+          {
+            "id": 11,
+            "name": "Uso de cinturón de seguridad"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "name": "Caida mismo o distinto nivel",
+        "controls": [
+          {
+            "id": 14,
+            "name": "Transitar por lugares habilitados"
+          },
+          {
+            "id": 15,
+            "name": "Uso correcto de zapatos de seguridad"
+          },
+          {
+            "id": 13,
+            "name": "Orden, aseo y despeje de área de trabajo"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "name": "Sobresfuerzo",
+        "controls": [
+          {
+            "id": 16,
+            "name": "Cargar menos de 25 Kg"
+          },
+          {
+            "id": 17,
+            "name": "Posición de trabajo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Desarme de estructuras y/o componentes",
+    "backupId": null,
+    "risks": [
+      {
+        "id": 11,
+        "name": "Caída de material",
+        "controls": [
+          {
+            "id": 18,
+            "name": "Identificación de elementos desmontables"
+          },
+          {
+            "id": 19,
+            "name": "Aseguramiento de piezas"
+          },
+          {
+            "id": 20,
+            "name": "Mantener distancia de seguridad"
+          },
+          {
+            "id": 21,
+            "name": "Uso correcto de EPP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Housekeeping de área",
+    "backupId": null,
+    "risks": [
+      {
+        "id": 12,
+        "name": "Desorden en área",
+        "controls": [
+          {
+            "id": 22,
+            "name": "Revisión de retiro de herramientas"
+          },
+          {
+            "id": 23,
+            "name": "Retiro de segregación"
+          },
+          {
+            "id": 24,
+            "name": "Ordenar herramientas en puntos asignados"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 21,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 25,
+            "name": "Coordinar los trabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 21,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 26,
+            "name": "Realizar AST y Pasoa paso en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Segregación del área de trabajo.",
+    "backupId": 21,
+    "risks": [
+      {
+        "id": 15,
+        "name": "Comenzar la tarea sin la segregación del área de trabajo. Ingreso de personal ajeno a la tarea.",
+        "controls": [
+          {
+            "id": 27,
+            "name": "El área de trabajo se deberá delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Ubicación del camión pluma para la carga.",
+    "backupId": 21,
+    "risks": [
+      {
+        "id": 16,
+        "name": "Caída de mismo y distinto nivel Atropellamiento Atrapamiento Golpeado por contra",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 29,
+            "name": "Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros."
+          },
+          {
+            "id": 30,
+            "name": "Personal que esta a cargo de la maniobra de izaje, debe estar ubicado en sector visible para el operador del camión pluma."
+          },
+          {
+            "id": 31,
+            "name": "Mantener distancia de seguridad de la zona de movimiento del camión."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Amarre de carga",
+    "backupId": 21,
+    "risks": [
+      {
+        "id": 17,
+        "name": "Caída de mismo y. distinto nivel Atrapamiento Golpeado por contra.",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 32,
+            "name": "Personal que está a cargo de la maniobra de izaje, debe estar ubicado en sector visible para el operador del camión pluma."
+          },
+          {
+            "id": 33,
+            "name": "Trabajar coordinadamente en el proceso de amarre de la carga. Usar los epp designados para la labor."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Levantamiento de la carga",
+    "backupId": 21,
+    "risks": [
+      {
+        "id": 18,
+        "name": "Golpeado por contra Aplastamiento",
+        "controls": [
+          {
+            "id": 33,
+            "name": "Trabajar coordinadamente en el proceso de amarre de la carga. Usar los epp designados para la labor."
+          },
+          {
+            "id": 31,
+            "name": "Mantener distancia de seguridad de la zona de movimiento del camión."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Estiba de la carga",
+    "backupId": 21,
+    "risks": [
+      {
+        "id": 19,
+        "name": "Caídas al mismo y distinto nivel Golpeado por contra",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 33,
+            "name": "Trabajar coordinadamente en el proceso de amarre de la carga. Usar los epp designados para la labor."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Traslado de la carga",
+    "backupId": 21,
+    "risks": [
+      {
+        "id": 20,
+        "name": "Atropellamiento Choque y colisión",
+        "controls": [
+          {
+            "id": 34,
+            "name": "Manejo a la defensiva, atento a los pasos peatonales."
+          },
+          {
+            "id": 35,
+            "name": "Respetar las leyes de tránsito y los reglamentos internos al respeto."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Ubicación del camión pluma para la descarga",
+    "backupId": 21,
+    "risks": [
+      {
+        "id": 16,
+        "name": "Caída de mismo y distinto nivel Atropellamiento Atrapamiento Golpeado por contra",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 29,
+            "name": "Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros."
+          },
+          {
+            "id": 30,
+            "name": "Personal que esta a cargo de la maniobra de izaje, debe estar ubicado en sector visible para el operador del camión pluma."
+          },
+          {
+            "id": 31,
+            "name": "Mantener distancia de seguridad de la zona de movimiento del camión."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 22,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 36,
+            "name": "Coordinar los trabajos a realizar,. analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 22,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 37,
+            "name": "Realizar AST y Paso a paso en. conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Segregación del área de trabajo.",
+    "backupId": 22,
+    "risks": [
+      {
+        "id": 15,
+        "name": "Comenzar la tarea sin la segregación del área de trabajo. Ingreso de personal ajeno a la tarea.",
+        "controls": [
+          {
+            "id": 38,
+            "name": "El área de trabajo se deberá delimitar. con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Selección de material",
+    "backupId": 22,
+    "risks": [
+      {
+        "id": 21,
+        "name": "Caída de mismo. Golpeado por contrario. Radiación ultravioleta. Sobre esfuerzo físico",
+        "controls": [
+          {
+            "id": 39,
+            "name": "Se debe especificar los lugares de tránsito. Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente. Se deben coordinar los movimientos de apoyo. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Se debe especificar los lugares de"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Limpieza y marcación",
+    "backupId": 22,
+    "risks": [
+      {
+        "id": 22,
+        "name": "Caída de mismo. Golpeado por contrario. Radiación ultravioleta.",
+        "controls": [
+          {
+            "id": 40,
+            "name": "tránsito. Usar la técnica de los tres puntos de apoyo. Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Corte y limpieza",
+    "backupId": 22,
+    "risks": [
+      {
+        "id": 23,
+        "name": "Caída de mismo. Golpeado por contrario. Radiación ultravioleta. Sobre esfuerzo físico. Contacto con elementos calientes. Contacto con elementos corto/punzantes.",
+        "controls": [
+          {
+            "id": 41,
+            "name": "Se debe especificar los lugares de tránsito. Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente. Se deben coordinar los movimientos de apoyo. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Usar biombos ignífugos para el proceso de soldadura al arco. Realizar los Check list de las herramientas. Se debe especificar los lugares de"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Armado de estructuras",
+    "backupId": 22,
+    "risks": [
+      {
+        "id": 22,
+        "name": "Caída de mismo. Golpeado por contrario. Radiación ultravioleta.",
+        "controls": [
+          {
+            "id": 42,
+            "name": "tránsito. Usar la técnica de los tres puntos de apoyo. Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Soldadura",
+    "backupId": 22,
+    "risks": [
+      {
+        "id": 23,
+        "name": "Caída de mismo. Golpeado por contrario. Radiación ultravioleta. Sobre esfuerzo físico. Contacto con elementos calientes. Contacto con elementos corto/punzantes.",
+        "controls": [
+          {
+            "id": 43,
+            "name": "Se debe especificar los lugares de tránsito. Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente. Se deben coordinar los movimientos de apoyo. Al mover materiales tomar posturas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 23,
+    "risks": [
+      {
+        "id": 24,
+        "name": "Falta de coordinación y desconocer los riesgos.",
+        "controls": [
+          {
+            "id": 25,
+            "name": "Coordinar los trabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 23,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 26,
+            "name": "Realizar AST y Pasoa paso en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Preparación del área de trabajo. Segregación",
+    "backupId": 23,
+    "risks": [
+      {
+        "id": 25,
+        "name": "Comenzar lostrabajos sin delimitar elárea.",
+        "controls": [
+          {
+            "id": 27,
+            "name": "El área de trabajo se deberá delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Apoyo en maniobras de izaje de carga",
+    "backupId": 23,
+    "risks": [
+      {
+        "id": 26,
+        "name": "Caída de materiales.",
+        "controls": [
+          {
+            "id": 44,
+            "name": "Se deberán identificar todo material propenso a caer."
+          },
+          {
+            "id": 29,
+            "name": "Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros."
+          },
+          {
+            "id": 45,
+            "name": "Se deben usar todos los implementos de seguridad que se requieran. Guantes reductores de impacto."
+          },
+          {
+            "id": 46,
+            "name": "Se deberá realizar Check list de vientos."
+          }
+        ]
+      },
+      {
+        "id": 27,
+        "name": "Exposición a polución",
+        "controls": [
+          {
+            "id": 47,
+            "name": "Uso de protector respiratorio medio rostro (filtros p-100), si la condición lo requiere."
+          },
+          {
+            "id": 48,
+            "name": "Humectar el lugar de trabajo (si terreno de tierra suelta), esto como medida de mitigación."
+          }
+        ]
+      },
+      {
+        "id": 28,
+        "name": "Exposición a radiación UV.",
+        "controls": [
+          {
+            "id": 49,
+            "name": "Usar ropa protectora a la radiación, filtro solar y adecuada hidratación."
+          }
+        ]
+      },
+      {
+        "id": 29,
+        "name": "Golpes o aprisionamientos por desconocimiento de los riesgos",
+        "controls": [
+          {
+            "id": 50,
+            "name": "Antes de realizar laactividad evaluar elárea. Contar con los EPP adecuados para la tarea (Guantes reductor de impacto). Realizar revisión de equipos entre dos personas"
+          },
+          {
+            "id": 51,
+            "name": "Antes de iniciar la actividad identificar todos los objetos que puedan caer y golpear a una persona y poner a nivel de piso."
+          }
+        ]
+      },
+      {
+        "id": 30,
+        "name": "Caídas al mismo y distinto nivel",
+        "controls": [
+          {
+            "id": 52,
+            "name": "Visualizar área de tránsito por donde se desplazarán."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 24,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 53,
+            "name": "Coordinar los trabajos a realizar,analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 24,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 54,
+            "name": "Realizar AST y Paso a paso en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Segregación del área de trabajo.",
+    "backupId": 24,
+    "risks": [
+      {
+        "id": 15,
+        "name": "Comenzar la tarea sin la segregación del área de trabajo. Ingreso de personal ajeno a la tarea.",
+        "controls": [
+          {
+            "id": 27,
+            "name": "El área de trabajo se deberá delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Intervención equipo.",
+    "backupId": 24,
+    "risks": [
+      {
+        "id": 31,
+        "name": "Contacto con energías, sea eléctrica, mecánica, hidráulica, neumática, térmica o gravitacional",
+        "controls": [
+          {
+            "id": 55,
+            "name": "Aislamiento y bloqueo de equipo a intervenir. Verificar energía cero Inspecciones para detectar condiciones subestándares Verificaciones señaléticas de los equipos energizados Uso de EPP adecuados para la tarea de realizar. Herramientas adecuadas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 25,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 25,
+            "name": "Coordinar los trabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 25,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 26,
+            "name": "Realizar AST y Pasoa paso en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Segregación del área de trabajo.",
+    "backupId": 25,
+    "risks": [
+      {
+        "id": 32,
+        "name": "Comenzar la tarea sin la segregación del área de trabajo. Ingreso de personal ajeno",
+        "controls": [
+          {
+            "id": 56,
+            "name": "El área de trabajo se deberá delimitarcon conos, cadenas plásticas y letreros de advertencia, prohibiendo el actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Carga de combustible a vehículo. Carga de combustible a bidones.",
+    "backupId": 25,
+    "risks": [
+      {
+        "id": 33,
+        "name": "Interacción con otros vehículos en el lugar Colisión o choque con otros vehículos. Caída del mismo nivel. Personal ajeno a la carga de combustible. Contacto con combustible.",
+        "controls": [
+          {
+            "id": 57,
+            "name": "Atento a las condiciones del sector de carga de combustible. Respetar las reglas de tránsito y os reglamentos internos. cero Transitar por los lugares habilitados. Solo estará en sector de carga, el trabajador que realice la carga de combustible. El resto del personal se debe retirar a un lugar seguro, hasta el término de la carga. Uso de EPP adecuados para la tarea de realizar, como guantes y lentes."
+          }
+        ]
+      },
+      {
+        "id": 34,
+        "name": "Interacción con otros vehículos en el lugar Colisión o choque con otros vehículos. Caída del mismo nivel. Personal ajeno a la carga de combustible. Contacto con combustible. Sobre esfuerzo físico al mover bidones llenos. Amago de incendio",
+        "controls": [
+          {
+            "id": 58,
+            "name": "Atento a las condiciones del sector de carga de combustible. Respetar las reglas de tránsito y os reglamentos internos. cero Transitar por los lugares habilitados. Solo estará en sector de carga, el trabajador que realice la carga de combustible. El resto del personal se debe retirar a un lugar seguro, hasta el término de la carga. Uso de EPP adecuados para la tarea de realizar, como guantes y lentes. Al mover los bidones llenos tomar posturas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 26,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 25,
+            "name": "Coordinar los trabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 26,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 26,
+            "name": "Realizar AST y Pasoa paso en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Segregación del área de trabajo.",
+    "backupId": 26,
+    "risks": [
+      {
+        "id": 15,
+        "name": "Comenzar la tarea sin la segregación del área de trabajo. Ingreso de personal ajeno a la tarea.",
+        "controls": [
+          {
+            "id": 27,
+            "name": "El área de trabajo se deberá delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Previo a iniciar el trabajo en altura física. Desarrollo del trabajo en altura física (ingreso, desarrollo y salida). Después de haber desarrollado el trabajo en altura",
+    "backupId": 26,
+    "risks": [
+      {
+        "id": 35,
+        "name": "Interacción con otros vehículos en el lugar Colisión o choque con otros vehículos. Caída del mismo nivel. Interacción con otros equipos de trabajo. No contar con los permisos de trabajo de altura.",
+        "controls": [
+          {
+            "id": 59,
+            "name": "Atento a las condiciones del sector de trabajo asignado. Respetar las reglas de tránsito y os reglamentos internos. Transitar por los lugares habilitados. Segregar el área asignada para los trabajos. Solo estará en sector de trabajo personal asignado por el supervisor para realizar la tarea. Revisar y verificar estado de documentación requerida para realizar el trabajo de altura física."
+          }
+        ]
+      },
+      {
+        "id": 36,
+        "name": "Caída del mismo nivel y distinto nivel. Golpeado por contra. Caída de equipo, herramientas y materiales. Radiación UV. Sobre esfuerzo físico.",
+        "controls": [
+          {
+            "id": 60,
+            "name": "Atento a las condiciones del área de trabajo. Transitar por los lugares habilitados. Subir y bajar usando los tres puntos de apoyo. Revisar las condiciones del lugar asignado para el trabajo. La subida de equipos, herramientas y materiales, se realizará en forma separada de la subida del personal al área de trabajo. Se solicitará a poyo para subir equipos y materiales a los puntos de trabajos. Las herramientas se subirán en cinturones y/o bolsos para tal acción Uso de EPP adecuados para la tarea de realizar, como guantes, casco y lentes. Para cargas mayores de 25 kgr. Solicitar apoyo."
+          }
+        ]
+      },
+      {
+        "id": 37,
+        "name": "Caída del mismo nivel y distinto nivel. Golpeado por contra. Caída de equipo, herramientas y materiales. Radiación UV Sobre esfuerzo físico.",
+        "controls": [
+          {
+            "id": 61,
+            "name": "Atento a las condiciones del área de trabajo. Transitar por los lugares habilitados. Subir y bajar usando los tres puntos de apoyo. Revisar las condiciones del lugar asignado para el trabajo. La subida de equipos, herramientas y materiales, se realizará en forma separada de la subida del personal al área de trabajo. Se solicitará a poyo para subir equipos y materiales a los puntos de trabajos. Las herramientas se subirán en cinturones y/o bolsos para tal acción. Al término del trabajo revisar que en el lugar no queda herramientas o materiales."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 27,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 25,
+            "name": "Coordinar los trabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 27,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 62,
+            "name": "Realizar ART en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Traslado de estructura de protección solar terminada a área de planta molienda.",
+    "backupId": 27,
+    "risks": [
+      {
+        "id": 38,
+        "name": "Interacción con vehículos y equipo en el lugar de tránsito. Colisión o choque con otros vehículos",
+        "controls": [
+          {
+            "id": 63,
+            "name": "Atento a las condiciones de tránsito. Manejo a la defensiva, atento a los pasos peatonales. Respetar las leyes de tránsito y los reglamentos internos al respeto."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Disposición de estructura para elevación mediante puente grúa.",
+    "backupId": 27,
+    "risks": [
+      {
+        "id": 39,
+        "name": "Carga suspendida Aplastamiento por caída de carga",
+        "controls": [
+          {
+            "id": 64,
+            "name": "Solo estará en sector de trabajo personal apoyo asignado. El resto del personal se debe retirar a un lugar seguro. Aplicar RMF IS - Pérdida de Control en maniobras de izaje 2.0. Segregación del área comprometida. Comunicación radial. Estar atento a las condiciones y el entorno. Revisar en forma visual el entorno del equipo. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "title": "Subida de personal a área superior planta molienda",
+    "backupId": 27,
+    "risks": [
+      {
+        "id": 40,
+        "name": "Caída de mismo y distinto nivel. Golpeado por Superficie de trabajo Contacto con radiación UV",
+        "controls": [
+          {
+            "id": 65,
+            "name": "Al Ingresar al área se deberá solicitar permiso via radial. Se deberán identificar toda herramienta y materiales que se usarán Al subir y bajar por escaleras aplicar los 3 puntos de apoyo. No se llevará nada en las manos al descender por las escaleras. Uso de epp, como casco, botín, y otros que se requieran. Hidratarse constantemente"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Preparación de área a intervenir.",
+    "backupId": 27,
+    "risks": [
+      {
+        "id": 41,
+        "name": "Caída de personal en el mismo nivel Contacto con radiación UV",
+        "controls": [
+          {
+            "id": 66,
+            "name": "El área de trabajo se deberá delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad. Uso de epp, como casco, botín, y otros que se requieran. Hidratarse constantemente"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "title": "Traslado de estructura a área de instalación en pasarela",
+    "backupId": 27,
+    "risks": [
+      {
+        "id": 42,
+        "name": "Caída de mismo nivel. Golpeado por-contra Sobre esfuerzo físico. Contacto con radiación UV",
+        "controls": [
+          {
+            "id": 67,
+            "name": "Estar atento a las condiciones y el entorno. Revisar en forma visual el entorno del equipo. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. El trabajo debe realizarse en equipo y nunca en solitario. Se debe contar con loro vivo en nivel inferior de área de trabajo comprometida. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect Hidratarse constantemente"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Instalación de estructura de tránsito entre ciclones",
+    "backupId": 27,
+    "risks": [
+      {
+        "id": 43,
+        "name": "Superficie de trabajo Caída de mismo nivel. Golpeado por-contra Sobre esfuerzo físico. Contacto con radiación UV",
+        "controls": [
+          {
+            "id": 68,
+            "name": "Estar atento a las condiciones y el entorno. Revisar en forma visual el entorno del equipo. Aplicar RMF IS - Caída de objetos 2.0. Se debe contar con loro vivo en nivel inferior de área de trabajo comprometida. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 25,
+            "name": "Coordinar los trabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 54,
+            "name": "Realizar AST y Paso a paso en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "title": "Segregación del área de trabajo.",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 15,
+        "name": "Comenzar la tarea sin la segregación del área de trabajo. Ingreso de personal ajeno a la tarea.",
+        "controls": [
+          {
+            "id": 27,
+            "name": "El área de trabajo se deberá delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "title": "Verificar Condiciones del equipo (Pre-uso).",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 44,
+        "name": "Caída de mismo y distinto nivel. Radiación ultravioleta.",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 69,
+            "name": "Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "title": "Recepción del equipo (pre - uso ).",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 45,
+        "name": "Caída de mismo y distinto nivel. Golpeado por contrario. Radiación ultravioleta.",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 70,
+            "name": "Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno."
+          },
+          {
+            "id": 71,
+            "name": "Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "title": "Subir y bajar del equipo",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 46,
+        "name": "Caída de mismo y distinto nivel. Golpeado por contrario. Radiación ultravioleta",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 70,
+            "name": "Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno."
+          },
+          {
+            "id": 71,
+            "name": "Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "title": "Puesta en marcha del motor del equipo y salida del lugar de aparcamiento",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 47,
+        "name": "Golpeado por contrario. Atropello, choque o colisión Personal en el área",
+        "controls": [
+          {
+            "id": 72,
+            "name": "Verificar el buen cierre de puerta del equipo. No dejar elementos sueltos en la cabina"
+          },
+          {
+            "id": 73,
+            "name": "Estar atento a las condiciones y el entorno. Revisar en forma visual el entorno del equipo."
+          },
+          {
+            "id": 74,
+            "name": "Tocar claxon una vez antes de arrancar y prevenir al personal que pueda estar en el área. Informar por radio de comunicación las acciones que se tomaran. Tocar claxon dos veces antes de dar movimiento al equipo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "title": "Abastecimiento de combustible",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 48,
+        "name": "Interacción con otros vehículos en el lugar. Colisión o choque con otros vehículos. Caída del mismo nivel y distinto nivel. Personal ajeno a la carga de combustible.",
+        "controls": [
+          {
+            "id": 75,
+            "name": "Atento a las condiciones del sector donde se abastecerá de combustible. Respetar las reglas de tránsito y los reglamentos internos. Apagar motor del equipo una vez ubicado para el abastecimiento."
+          },
+          {
+            "id": 76,
+            "name": "Transitar por los lugares habilitados. Aplicar las reglas de los 3 puntos de apoyo."
+          },
+          {
+            "id": 77,
+            "name": "Solo estará en sector de carga, el trabajador que realice la carga de combustible. El resto del personal se debe retirar a un lugar seguro, hasta el término de la carga. Uso de EPP adecuados para la tarea de realizar, como guantes y lentes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "title": "Traslado de equipo por autopropulsión",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 49,
+        "name": "Interacción con otros vehículos en el lugar. Colisión o choque con otros vehículos. Contacto con líneas de alta tensión eléctrica.",
+        "controls": [
+          {
+            "id": 78,
+            "name": "Atento a las condiciones de tránsito. Manejo a la defensiva, atento a los pasos peatonales. Respetar las leyes de tránsito y los reglamentos internos al respeto. Se debe escoltar al equipo en su traslado."
+          },
+          {
+            "id": 79,
+            "name": "Al aproximarse a líneas de postes de alta tensión eléctrica, se debe verificar la altura de los cables y la postura del brazo de la excavadora, antes de traspasar."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "title": "Tareas con equipo excavadora",
+    "backupId": 28,
+    "risks": [
+      {
+        "id": 50,
+        "name": "Interacción con otros vehículos en el lugar. Colisión o choque con otros vehículos. Caída del mismo nivel y distinto nivel. Personal ajeno al área de trabajo. Golpeado por contrario. Radiación ultravioleta",
+        "controls": [
+          {
+            "id": 63,
+            "name": "Atento a las condiciones de tránsito. Manejo a la defensiva, atento a los pasos peatonales. Respetar las leyes de tránsito y los reglamentos internos al respeto."
+          },
+          {
+            "id": 76,
+            "name": "Transitar por los lugares habilitados. Aplicar las reglas de los 3 puntos de apoyo."
+          },
+          {
+            "id": 80,
+            "name": "Solo estará en sector de trabajo personal apoyo asignado. El resto del personal se debe retirar a un lugar seguro."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 25,
+            "name": "Coordinar los trabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 26,
+            "name": "Realizar AST y Pasoa paso en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "title": "Segregación del área de trabajo.",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 15,
+        "name": "Comenzar la tarea sin la segregación del área de trabajo. Ingreso de personal ajeno a la tarea.",
+        "controls": [
+          {
+            "id": 81,
+            "name": "El área de trabajo se deberá delimitarcon conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "title": "Verificar Condiciones del vehículo (Pre-uso).",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 44,
+        "name": "Caída de mismo y distinto nivel. Radiación ultravioleta.",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 69,
+            "name": "Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "title": "Recepción del vehículo (pre - uso ).",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 45,
+        "name": "Caída de mismo y distinto nivel. Golpeado por contrario. Radiación ultravioleta.",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 70,
+            "name": "Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno."
+          },
+          {
+            "id": 71,
+            "name": "Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "title": "Conducción fuera de faena",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 51,
+        "name": "Interacción con otros vehículos en la ruta. Colisión o choque con otros vehículos. Despistes y volcamiento. Atropello, personal propio y ajeno Caída del mismo nivel y distinto nivel.",
+        "controls": [
+          {
+            "id": 82,
+            "name": "Atento a las condiciones del tránsito en la ruta. Manejo a la defensiva, atento a los pasos peatonales. Respetar las reglas de tránsito y los reglamentos internos. Aplicar las medidas de seguridad y los métodos de control indicados dispuesto en este procedimiento."
+          },
+          {
+            "id": 83,
+            "name": "Atento con los cruces peatonales. Fijarse en las personas que están cerca del vehículo y que transiten por el lugar."
+          },
+          {
+            "id": 76,
+            "name": "Transitar por los lugares habilitados. Aplicar las reglas de los 3 puntos de apoyo."
+          },
+          {
+            "id": 84,
+            "name": "Uso de EPP adecuados para la tarea de realizar, como guantes y lentes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "title": "Conducción dentro de faena",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 52,
+        "name": "Interacción con otros vehículos en la faena. Colisión o choque con otros vehículos. Despistes y volcamiento. Atropello, personal propio y ajeno Caída del mismo nivel y distinto nivel.",
+        "controls": [
+          {
+            "id": 85,
+            "name": "Atento a las condiciones del tránsito en la faena. Manejo a la defensiva, atento a los pasos peatonales. Respetar las reglas de tránsito y los reglamentos internos. Aplicar las medidas de seguridad y los métodos de control indicados dispuesto en este procedimiento."
+          },
+          {
+            "id": 83,
+            "name": "Atento con los cruces peatonales. Fijarse en las personas que están cerca del vehículo y que transiten por el lugar."
+          },
+          {
+            "id": 76,
+            "name": "Transitar por los lugares habilitados. Aplicar las reglas de los 3 puntos de apoyo."
+          },
+          {
+            "id": 84,
+            "name": "Uso de EPP adecuados para la tarea de realizar, como guantes y lentes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "title": "Traslado de pasajeros",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 53,
+        "name": "Interacción con otros vehículos en la ruta o faena. Colisión o choque con otros vehículos. Despistes y volcamiento. Atropello, personal propio y ajeno Golpeado por contra Caída del mismo nivel y distinto nivel.",
+        "controls": [
+          {
+            "id": 85,
+            "name": "Atento a las condiciones del tránsito en la faena. Manejo a la defensiva, atento a los pasos peatonales. Respetar las reglas de tránsito y los reglamentos internos. Aplicar las medidas de seguridad y los métodos de control indicados dispuesto en este procedimiento."
+          },
+          {
+            "id": 83,
+            "name": "Atento con los cruces peatonales. Fijarse en las personas que están cerca del vehículo y que transiten por el lugar."
+          },
+          {
+            "id": 76,
+            "name": "Transitar por los lugares habilitados. Aplicar las reglas de los 3 puntos de apoyo."
+          },
+          {
+            "id": 86,
+            "name": "Los pasajeros deben sentarse en sus asientos y usar el cinturón de seguridad. El conductor moverá el vehículo si los pasajeros están sentados y usando el cinturón de seguridad."
+          },
+          {
+            "id": 84,
+            "name": "Uso de EPP adecuados para la tarea de realizar, como guantes y lentes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "title": "Subir y bajar del vehículo",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 46,
+        "name": "Caída de mismo y distinto nivel. Golpeado por contrario. Radiación ultravioleta",
+        "controls": [
+          {
+            "id": 28,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 87,
+            "name": "Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Tanto conductores como pasajeros, aplicar las reglas de los 3 puntos de apoyo"
+          },
+          {
+            "id": 71,
+            "name": "Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "title": "Puesta en marcha del motor del vehículo y salida del lugar de aparcamiento",
+    "backupId": 29,
+    "risks": [
+      {
+        "id": 54,
+        "name": "Golpeado por contrario. Atropello personal propio y ajeno, choque o colisión Personal en el área",
+        "controls": [
+          {
+            "id": 72,
+            "name": "Verificar el buen cierre de puerta del equipo. No dejar elementos sueltos en la cabina"
+          },
+          {
+            "id": 73,
+            "name": "Estar atento a las condiciones y el entorno. Revisar en forma visual el entorno del equipo."
+          },
+          {
+            "id": 74,
+            "name": "Tocar claxon una vez antes de arrancar y prevenir al personal que pueda estar en el área. Informar por radio de comunicación las acciones que se tomaran. Tocar claxon dos veces antes de dar movimiento al equipo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 30,
+    "risks": [
+      {
+        "id": 24,
+        "name": "Falta de coordinación y desconocer los riesgos.",
+        "controls": [
+          {
+            "id": 25,
+            "name": "Coordinar los trabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 30,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 54,
+            "name": "Realizar AST y Paso a paso en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "title": "Segregación del área de trabajo.",
+    "backupId": 30,
+    "risks": [
+      {
+        "id": 15,
+        "name": "Comenzar la tarea sin la segregación del área de trabajo. Ingreso de personal ajeno a la tarea.",
+        "controls": [
+          {
+            "id": 88,
+            "name": "El área de trabajo se deberá. delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "title": "Medición y nivelación de piso",
+    "backupId": 30,
+    "risks": [
+      {
+        "id": 21,
+        "name": "Caída de mismo. Golpeado por contrario. Radiación ultravioleta. Sobre esfuerzo físico",
+        "controls": [
+          {
+            "id": 89,
+            "name": "Se debe especificar los lugares de tránsito. Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente. Se deben coordinar los movimientos de apoyo. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "title": "Fabricación e instalación de enfierradura",
+    "backupId": 30,
+    "risks": [
+      {
+        "id": 55,
+        "name": "Caída de mismo. Golpeado por contrario. Radiación ultravioleta Sobre esfuerzo físico. Contacto con elementos cortos/punzantes.",
+        "controls": [
+          {
+            "id": 90,
+            "name": "Se debe especificar los lugares de tránsito. Usar la técnica de los tres puntos de apoyo. Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Hidratarse adecuadamente. Se deben coordinar los movimientos de apoyo. posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "title": "Colocación de moldajes",
+    "backupId": 30,
+    "risks": [
+      {
+        "id": 23,
+        "name": "Caída de mismo. Golpeado por contrario. Radiación ultravioleta. Sobre esfuerzo físico. Contacto con elementos calientes. Contacto con elementos corto/punzantes.",
+        "controls": [
+          {
+            "id": 91,
+            "name": "Se debe especificar los lugares de tránsito. Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente. Se deben coordinar los movimientos de apoyo. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Usar biombos ignífugos para el proceso de soldadura al arco. Realizar los Check list de las herramientas. tránsito."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "title": "Colocación de hormigón",
+    "backupId": 30,
+    "risks": [
+      {
+        "id": 23,
+        "name": "Caída de mismo. Golpeado por contrario. Radiación ultravioleta. Sobre esfuerzo físico. Contacto con elementos calientes. Contacto con elementos corto/punzantes.",
+        "controls": [
+          {
+            "id": 92,
+            "name": "Al Ingresar al área se deberá realizar una reevaluación del lugar, a fin de identificar otros peligros. Estar atento a las condiciones y el entorno. Usar los epp requeridos, tales como guante, lentes, ropa de trabajo, ect. Hidratarse adecuadamente. Se deben coordinar los movimientos de apoyo. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 31,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 93,
+            "name": "Coordinar lostrabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 31,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 54,
+            "name": "Realizar AST y Paso a paso en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "title": "Preparación del área de trabajo. Segregación",
+    "backupId": 31,
+    "risks": [
+      {
+        "id": 56,
+        "name": "Comenzar los trabajos sin delimitar elárea.",
+        "controls": [
+          {
+            "id": 27,
+            "name": "El área de trabajo se deberá delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "title": "Metodología de proceso Recepción de sustancias peligrosas.",
+    "backupId": 31,
+    "risks": [
+      {
+        "id": 57,
+        "name": "Caída del mismo nivel. Golpeado por contra Sobre esfuerzo físico al mover envases. Contacto con radiación UV",
+        "controls": [
+          {
+            "id": 94,
+            "name": "Transitar por los lugares habilitados. Uso de EPP adecuados para la tarea de realizar, como guantes y lentes. Se deben coordinar los movimientos y traslado envases. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Usar adecuadamente la ropa de trabajo y que esta cubra el cuerpo en su mayor parte. Hidratarse constantemente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "title": "Metodología de proceso Almacenamiento de sustancias peligrosas.",
+    "backupId": 31,
+    "risks": [
+      {
+        "id": 58,
+        "name": "Caída del mismo nivel. Golpeado por contra Sobre esfuerzo físico al mover envases. Caída de material y objetos de las correas. Contacto con productos químicos.",
+        "controls": [
+          {
+            "id": 95,
+            "name": "Transitar por los lugares habilitados. Uso de EPP adecuados para la tarea de realizar, como guantes y lentes. Se deben coordinar los movimientos y traslado de envases. Al mover envases tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Se deben verificar condición de los envases. Usar adecuadamente la ropa de trabajo y que esta cubra el cuerpo en su mayor parte."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "title": "Metodología de proceso Accesorios zona de almacenamiiento.",
+    "backupId": 31,
+    "risks": [
+      {
+        "id": 59,
+        "name": "Caída del mismo nivel y distinto nivel. Golpeado por contra Sobre esfuerzo físico al mover accesorios. Contacto con radiación UV",
+        "controls": [
+          {
+            "id": 96,
+            "name": "Transitar por los lugares habilitados. Uso de EPP adecuados para la tarea de realizar, como guantes y lentes. Se deben coordinar los movimientos y traslado de accesorios. Al mover elementos tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Usar adecuadamente la ropa de trabajo y que esta cubra el"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "title": "Metodología de proceso Manipulación de sustancias peligrosas.",
+    "backupId": 31,
+    "risks": [
+      {
+        "id": 60,
+        "name": "Caída del mismo nivel y distinto nivel. Personal ajeno a la tarea a realizar. Contacto con elementos químicos. Golpeado por contrata. Sobre esfuerzo físico al mover envases. Contacto con radiación UV",
+        "controls": [
+          {
+            "id": 97,
+            "name": "Transitar por los lugares habilitados. Uso de EPP adecuados para la tarea de realizar, como guantes y lentes. Se deben coordinar los movimientos y traslado de envases. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Usar adecuadamente la ropa de trabajo y que esta cubra el cuerpo en su mayor parte. Hidratarse constantemente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "title": "Metodología de proceso Disposición final de sustancias peligrosas.",
+    "backupId": 31,
+    "risks": [
+      {
+        "id": 61,
+        "name": "Interacción con personal y vehículos Caída del mismo nivel. Personal ajeno a la tarea a realizar. Contacto con elementos y envases químicos. Golpeado por contrata. Sobre esfuerzo físico al mover envases. Contacto con radiación UV",
+        "controls": [
+          {
+            "id": 98,
+            "name": "Atento a las condiciones del sector de trabajo. Respetar las reglas de tránsito y los reglamentos internos. Transitar por los lugares habilitados. Solo estará en sector de trabajo, el personal autorizado para la tarea. El resto del personal se debe retirar a un lugar seguro. Uso de EPP adecuados para la tarea de realizar, como guantes y lentes. Se deben coordinar los movimientos y traslado de envases. Al mover materiales tomar posturas físicas correctas. Para cargas mayores de 25 kgr. Solicitar apoyo. Usar adecuadamente la ropa de trabajo y que esta cubra el cuerpo en su mayor parte. Hidratarse constantemente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "title": "Metodología de comunicación efectiva de tareas.",
+    "backupId": 31,
+    "risks": [
+      {
+        "id": 62,
+        "name": "Confusión y malas maniobras de las tareas",
+        "controls": [
+          {
+            "id": 99,
+            "name": "Coordinar los trabajos, la forma de comunicación será con equipos de radio de comunicaciones."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 32,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 93,
+            "name": "Coordinar lostrabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 32,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 62,
+            "name": "Realizar ART en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "title": "Preparación del área de trabajo. Segregación",
+    "backupId": 32,
+    "risks": [
+      {
+        "id": 25,
+        "name": "Comenzar lostrabajos sin delimitar elárea.",
+        "controls": [
+          {
+            "id": 27,
+            "name": "El área de trabajo se deberá delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "title": "Metodología de proceso Retiro de barreras y barandas.",
+    "backupId": 32,
+    "risks": [
+      {
+        "id": 63,
+        "name": "Interacción con vehículos, equipos en el sector de trabajo.",
+        "controls": [
+          {
+            "id": 100,
+            "name": "Se deberán identificar interacciones con vehículos, equipo que estén en el lugar o se vallan a uzar."
+          },
+          {
+            "id": 101,
+            "name": "Al Ingresar al área se deberá realizar comunicación radial para solicitar autorización y que se sepa que se esta en el sector. Protector solar, uso legionario, ropa mangas larga. Mantenerse hidratado en forma periódica."
+          }
+        ]
+      },
+      {
+        "id": 64,
+        "name": "Proyección de partículas y gases de combustión.",
+        "controls": [
+          {
+            "id": 102,
+            "name": "Revisar estado de equipos que se vallan a usar. Solo estarán los que realizarán los retiros en el sector de trabajo. Usar lentes de seguridad, guantes, casco, trompa doble vía con filtro mixto."
+          }
+        ]
+      },
+      {
+        "id": 65,
+        "name": "Golpeado por contra las herramientas y estructura.",
+        "controls": [
+          {
+            "id": 103,
+            "name": "Antes de realizar las actividades, evaluar el sector de trabajo, condición de las herramientas, estado de los epp que se usaran."
+          },
+          {
+            "id": 104,
+            "name": "Antes de iniciar la actividad identificar todos los objetos que puedan caer y golpear a una persona y poner a nivel de piso"
+          }
+        ]
+      },
+      {
+        "id": 66,
+        "name": "Caídas al mismo",
+        "controls": [
+          {
+            "id": 105,
+            "name": "Visualizar área de tránsito por donde se desplazarán y trabajarán."
+          },
+          {
+            "id": 106,
+            "name": "Mantener las áreas de circulación y trabajo libre y despejada de materiales y herramientas."
+          },
+          {
+            "id": 107,
+            "name": "Supervisor deberá verificar que sus trabajadores dejen al terminar la tarea, el sector de trabajo limpio, ordenado y retirar materiales, basuras y otros elementos si fuese necesario"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "title": "Metodología de proceso Instalación de postes para berreras y barandas.",
+    "backupId": 32,
+    "risks": [
+      {
+        "id": 63,
+        "name": "Interacción con vehículos, equipos en el sector de trabajo.",
+        "controls": [
+          {
+            "id": 100,
+            "name": "Se deberán identificar interacciones con vehículos, equipo que estén en el lugar o se vallan a uzar."
+          },
+          {
+            "id": 108,
+            "name": "Al Ingresar al área se deberá realizar comunicación radial para solicitar autorización y que se sepa que se esta en el sector."
+          }
+        ]
+      },
+      {
+        "id": 28,
+        "name": "Exposición a radiación UV.",
+        "controls": [
+          {
+            "id": 109,
+            "name": "Protector solar, uso legionario, ropa mangas larga. Mantenerse hidratado en forma periódica."
+          }
+        ]
+      },
+      {
+        "id": 64,
+        "name": "Proyección de partículas y gases de combustión.",
+        "controls": [
+          {
+            "id": 102,
+            "name": "Revisar estado de equipos que se vallan a usar. Solo estarán los que realizarán los retiros en el sector de trabajo. Usar lentes de seguridad, guantes, casco, trompa doble vía con filtro mixto."
+          }
+        ]
+      },
+      {
+        "id": 65,
+        "name": "Golpeado por contra las herramientas y estructura.",
+        "controls": [
+          {
+            "id": 103,
+            "name": "Antes de realizar las actividades, evaluar el sector de trabajo, condición de las herramientas, estado de los epp que se usaran."
+          },
+          {
+            "id": 104,
+            "name": "Antes de iniciar la actividad identificar todos los objetos que puedan caer y golpear a una persona y poner a nivel de piso"
+          }
+        ]
+      },
+      {
+        "id": 66,
+        "name": "Caídas al mismo",
+        "controls": [
+          {
+            "id": 105,
+            "name": "Visualizar área de tránsito por donde se desplazarán y trabajarán."
+          },
+          {
+            "id": 106,
+            "name": "Mantener las áreas de circulación y trabajo libre y despejada de materiales y herramientas."
+          },
+          {
+            "id": 107,
+            "name": "Supervisor deberá verificar que sus trabajadores dejen al terminar la tarea, el sector de trabajo limpio, ordenado y retirar materiales, basuras y otros elementos si fuese necesario"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "title": "Metodología de proceso Instalación de barreras y barandas.",
+    "backupId": 32,
+    "risks": [
+      {
+        "id": 63,
+        "name": "Interacción con vehículos, equipos en el sector de trabajo.",
+        "controls": [
+          {
+            "id": 100,
+            "name": "Se deberán identificar interacciones con vehículos, equipo que estén en el lugar o se vallan a uzar."
+          },
+          {
+            "id": 108,
+            "name": "Al Ingresar al área se deberá realizar comunicación radial para solicitar autorización y que se sepa que se esta en el sector."
+          }
+        ]
+      },
+      {
+        "id": 28,
+        "name": "Exposición a radiación UV.",
+        "controls": [
+          {
+            "id": 109,
+            "name": "Protector solar, uso legionario, ropa mangas larga. Mantenerse hidratado en forma periódica."
+          }
+        ]
+      },
+      {
+        "id": 64,
+        "name": "Proyección de partículas y gases de combustión.",
+        "controls": [
+          {
+            "id": 110,
+            "name": "Revisar estado de equipos que se vallan a usar. Solo estarán los que realizarán los retiros en el sector de trabajo. Usar lentes de seguridad, guantes, casco, trompa doble vía"
+          }
+        ]
+      },
+      {
+        "id": 65,
+        "name": "Golpeado por contra las herramientas y estructura.",
+        "controls": [
+          {
+            "id": 103,
+            "name": "Antes de realizar las actividades, evaluar el sector de trabajo, condición de las herramientas, estado de los epp que se usaran."
+          },
+          {
+            "id": 104,
+            "name": "Antes de iniciar la actividad identificar todos los objetos que puedan caer y golpear a una persona y poner a nivel de piso"
+          }
+        ]
+      },
+      {
+        "id": 66,
+        "name": "Caídas al mismo",
+        "controls": [
+          {
+            "id": 105,
+            "name": "Visualizar área de tránsito por donde se desplazarán y trabajarán."
+          },
+          {
+            "id": 106,
+            "name": "Mantener las áreas de circulación y trabajo libre y despejada de materiales y herramientas."
+          },
+          {
+            "id": 107,
+            "name": "Supervisor deberá verificar que sus trabajadores dejen al terminar la tarea, el sector de trabajo limpio, ordenado y retirar materiales, basuras y otros elementos si fuese necesario"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "title": "Metodología de proceso Pintado de barreras y barandas.",
+    "backupId": 32,
+    "risks": [
+      {
+        "id": 63,
+        "name": "Interacción con vehículos, equipos en el sector de trabajo.",
+        "controls": [
+          {
+            "id": 100,
+            "name": "Se deberán identificar interacciones con vehículos, equipo que estén en el lugar o se vallan a uzar."
+          },
+          {
+            "id": 108,
+            "name": "Al Ingresar al área se deberá realizar comunicación radial para solicitar autorización y que se sepa que se esta en el sector."
+          }
+        ]
+      },
+      {
+        "id": 28,
+        "name": "Exposición a radiación UV.",
+        "controls": [
+          {
+            "id": 109,
+            "name": "Protector solar, uso legionario, ropa mangas larga. Mantenerse hidratado en forma periódica."
+          }
+        ]
+      },
+      {
+        "id": 64,
+        "name": "Proyección de partículas y gases de combustión.",
+        "controls": [
+          {
+            "id": 102,
+            "name": "Revisar estado de equipos que se vallan a usar. Solo estarán los que realizarán los retiros en el sector de trabajo. Usar lentes de seguridad, guantes, casco, trompa doble vía con filtro mixto."
+          }
+        ]
+      },
+      {
+        "id": 65,
+        "name": "Golpeado por contra las herramientas y estructura.",
+        "controls": [
+          {
+            "id": 103,
+            "name": "Antes de realizar las actividades, evaluar el sector de trabajo, condición de las herramientas, estado de los epp que se usaran."
+          },
+          {
+            "id": 111,
+            "name": "Antes de iniciar la actividad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "title": "Charla de seguridad y planificación de las actividades a realizar.",
+    "backupId": 33,
+    "risks": [
+      {
+        "id": 13,
+        "name": "Falta de coordinación y desconocer losriesgos.",
+        "controls": [
+          {
+            "id": 93,
+            "name": "Coordinar lostrabajos a realizar, analizar los riesgos con los trabajadores."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "title": "Confección del AST y paso a paso.",
+    "backupId": 33,
+    "risks": [
+      {
+        "id": 14,
+        "name": "Trabajar sin haber analizado los riesgos",
+        "controls": [
+          {
+            "id": 62,
+            "name": "Realizar ART en conjunto (todos los trabajadores), analizando el trabajo a realizar y analizando todos los riesgos involucrados."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "title": "Preparación del área de trabajo. Segregación",
+    "backupId": 33,
+    "risks": [
+      {
+        "id": 25,
+        "name": "Comenzar lostrabajos sin delimitar elárea.",
+        "controls": [
+          {
+            "id": 27,
+            "name": "El área de trabajo se deberá delimitar con conos, cadenas plásticas y letreros de advertencia, prohibiendo el acceso a personal ajeno a la actividad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "title": "Metodología de proceso Preparación de la superficie de postura de los andamios. Instalación de bases regulables. Montaje del primer modulo. Nivelación y aplome. Instalación de diagonales. Instalación de plataformas Instalación de protección lateral. Acceso al nivel superior. Montaje de niveles superiores. Amarres y anclaje. Inspección y liberación del andamio. Inspección durante el uso. Condiciones de uso. Modificación de andamios. Desarme de andamios.",
+    "backupId": 33,
+    "risks": [
+      {
+        "id": 63,
+        "name": "Interacción con vehículos, equipos en el sector de trabajo.",
+        "controls": [
+          {
+            "id": 112,
+            "name": "Se deberán identificar interacciones con vehículos, equipo que estén en el lugar o se vallan a usar, sean esto en el traslado de partes de los andamios."
+          },
+          {
+            "id": 113,
+            "name": "Al Ingresar al área se deberá realizar comunicación radial para solicitar autorización y que se sepa que se está en el sector."
+          }
+        ]
+      },
+      {
+        "id": 28,
+        "name": "Exposición a radiación UV.",
+        "controls": [
+          {
+            "id": 109,
+            "name": "Protector solar, uso legionario, ropa mangas larga. Mantenerse hidratado en forma periódica."
+          }
+        ]
+      },
+      {
+        "id": 67,
+        "name": "Proyección de partículas.",
+        "controls": [
+          {
+            "id": 102,
+            "name": "Revisar estado de equipos que se vallan a usar. Solo estarán los que realizarán los retiros en el sector de trabajo. Usar lentes de seguridad, guantes, casco, trompa doble vía con filtro mixto."
+          }
+        ]
+      },
+      {
+        "id": 68,
+        "name": "Caída de herramientas y materiales",
+        "controls": []
+      },
+      {
+        "id": 65,
+        "name": "Golpeado por contra las herramientas y estructura.",
+        "controls": [
+          {
+            "id": 114,
+            "name": "Toda herramienta debe estar amarada a la trabajador o estructura. En el proceso de subida y bajada de materiales se debe hacer en bolsos, con cuerdas adecuadamente amarrada u otro medio que evite la caída de estas. No puede a ver ningún trabajador en la misma vertical."
+          },
+          {
+            "id": 103,
+            "name": "Antes de realizar las actividades, evaluar el sector de trabajo, condición de las herramientas, estado de los epp que se usaran."
+          },
+          {
+            "id": 104,
+            "name": "Antes de iniciar la actividad identificar todos los objetos que puedan caer y golpear a una persona y poner a nivel de piso"
+          }
+        ]
+      },
+      {
+        "id": 69,
+        "name": "Caídas al mismo yu distinto nivel",
+        "controls": [
+          {
+            "id": 115,
+            "name": "Visualizar área de tránsito por donde se desplazarán y trabajarán. Al subir y bajar en el proceso de armado de andamios personal debe estar anclado con arnés y cabo de viuda. Siempre se usara la técnica de los tres puntos de apoyo."
+          },
+          {
+            "id": 106,
+            "name": "Mantener las áreas de circulación y trabajo libre y despejada de materiales y herramientas."
+          },
+          {
+            "id": 116,
+            "name": "Supervisor deberá verificar que sus trabajadores dejen al terminar"
+          }
+        ]
+      }
+    ]
+  }
+]

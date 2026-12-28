@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E36C0A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>VCC · Verificación Controles Críticos</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <span class="badge-logo">VCC</span>
+      <div>
+        <strong>Controles Críticos</strong>
+        <small>MyG · Planta · Inspección</small>
+      </div>
+    </div>
+    <span id="netStatus" class="chip chip-offline">Sin internet</span>
+  </header>
+
+  <main id="main">
+    <!-- PANTALLA INICIO -->
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <h1>Registro VCC</h1>
+        <p>Complete 3 pasos y comparta el documento por WhatsApp.</p>
+        <div class="steps-mini"><span>1 Datos</span><span>2 Hallazgos</span><span>3 Enviar</span></div>
+      </div>
+
+      <div id="draftBannerVCO" class="card banner hidden">
+        <div>
+          <strong>Tiene un VCO sin terminar</strong>
+          <small id="draftInfoVCO"></small>
+        </div>
+        <button id="btnResumeVCO" class="btn btn-primary" style="background:#1F6A3A;border-color:#1F6A3A">Continuar</button>
+      </div>
+
+      <div id="draftBanner" class="card banner hidden">
+        <div>
+          <strong>Tiene un VCC sin terminar</strong>
+          <small id="draftInfo"></small>
+        </div>
+        <button id="btnResume" class="btn btn-primary">Continuar</button>
+      </div>
+
+      <button id="btnNew" class="btn btn-primary btn-big">
+        <span class="ico">＋</span> Nuevo VCC
+      </button>
+
+      <button id="btnNewVCO" class="btn btn-primary btn-big" style="background:#1F6A3A;border-color:#1F6A3A">
+        <span class="ico">✅</span> + Nuevo VCO
+      </button>
+
+      <div class="menu-grid">
+        <button id="btnGoSaved" class="menu-card"><span class="ico">📁</span><strong>Guardados</strong><small id="savedCount">0 documentos</small></button>
+        <button id="btnGoPersonal" class="menu-card"><span class="ico">👥</span><strong>Personal</strong><small id="personalCount">0 personas</small></button>
+        <button id="btnGoSettings" class="menu-card"><span class="ico">⚙️</span><strong>Ajustes</strong><small>Planilla y conexión</small></button>
+      </div>
+    </section>
+
+    <!-- PASO 1 -->
+    <section id="screen-step1" class="screen">
+      <div class="step-head"><span class="step-num">1 de 3</span><h2>Datos de la jornada</h2><p>Planta · MyG · Inspección (ya están cargados)</p></div>
+      <div class="card">
+        <label>Fecha <span class="req">*</span><input type="date" id="fFecha"></label>
+        <div class=" hora-box"><span>Hora de inicio y término</span><strong id="vHoraInicio">15:00 – 15:15 hrs</strong><small class="hint">Se toma al crear el VCC; término es inicio + 15 min.</small></div>
+        <label>Área inspeccionada<input type="text" id="fArea" placeholder="Ej.: Planta Concentradora" autocomplete="off"></label>
+        <label>Equipo / Infraestructura<input type="text" id="fEquipo" placeholder="Ej.: Correa transportadora" autocomplete="off"></label>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><h3>Participantes</h3><span class="req">Mínimo 1</span></div>
+        <div class="turno-box">
+          <span class="turno-label">Turno de la cuadrilla</span>
+          <div class="seg" id="turnoSeg">
+            <button type="button" class="seg-btn active" data-turno="A">Turno A</button>
+            <button type="button" class="seg-btn" data-turno="B">Turno B</button>
+          </div>
+          <small class="hint">Se sugiere personal de ese turno y del 4x3.</small>
+        </div>
+        <div id="participantesList"></div>
+        <button type="button" id="btnAddParticipante" class="btn btn-outline">＋ Agregar participante</button>
+      </div>
+
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-nav="home">← Inicio</button>
+        <button class="btn btn-primary" id="btnStep1Next">Siguiente →</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-draft" data-save-draft>💾 Continuar después</button>
+    </section>
+
+    <!-- PASO 2 -->
+    <section id="screen-step2" class="screen">
+      <div class="step-head"><span class="step-num">2 de 3</span><h2>Hallazgos</h2><p>2 filas · complete al menos 1</p></div>
+      <div id="hallazgosList"></div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-nav="step1">← Volver</button>
+        <button class="btn btn-primary" id="btnStep2Next">Siguiente →</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-draft" data-save-draft>💾 Continuar después</button>
+    </section>
+
+    <!-- PASO 3 -->
+    <section id="screen-step3" class="screen">
+      <div class="step-head"><span class="step-num">3 de 3</span><h2>Revisar y enviar</h2><p>Revise antes de compartir</p></div>
+      <div id="resumen" class="card resumen"></div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-nav="step2">← Volver</button>
+        <button class="btn btn-primary btn-big" id="btnEnviar"><span class="ico">➤</span> Enviar</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-draft" data-save-draft>💾 Continuar después</button>
+      <p class="auto-save">Se guarda automáticamente en este celular.</p>
+    </section>
+
+
+    <!-- VCO PASO 1 -->
+    <section id="screen-vco1" class="screen">
+      <div class="step-head"><span class="step-num">1 de 3</span><h2>VCO · Datos</h2><p>MyG · Operaciones · Planta (automático)</p></div>
+      <div class="card">
+        <div class="hora-box"><span>Fecha y hora de creación</span><strong id="vcoFechaHora">—</strong><small class="hint">Se registra automáticamente al crear el VCO.</small></div>
+        <div class="turno-box">
+          <span class="turno-label">Operación (turno)</span>
+          <div class="seg" id="vcoTurnoSeg">
+            <button type="button" class="seg-btn active" data-vco-turno="A">Turno A</button>
+            <button type="button" class="seg-btn" data-vco-turno="B">Turno B</button>
+          </div>
+          <small class="hint">Incluye personal 4x3 en ambos turnos.</small>
+        </div>
+        <label>Supervisor <span class="req">*</span>
+          <select id="vcoSupervisor"><option value="">Seleccione...</option></select>
+        </label>
+        <label>Tarea <span class="req">*</span>
+          <select id="vcoTarea"><option value="">Seleccione...</option></select>
+        </label>
+        <label>Procedimiento <span class="req">*</span>
+          <select id="vcoProcedimiento"><option value="ART">ART</option></select>
+        </label>
+        <div class="hora-box"><span>Fecha del procedimiento</span><strong id="vcoFechaProc">—</strong><small class="hint" id="vcoFechaProcHint">ART: se usa la fecha de creación del VCO.</small></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h3>Personal observado</h3></div>
+        <label>Nombre observado <span class="req">*</span>
+          <select id="vcoObservado"><option value="">Seleccione...</option></select>
+        </label>
+        <label>Cargo<input type="text" id="vcoCargoObs" readonly placeholder="Se completa automáticamente"></label>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-nav="home">← Inicio</button>
+        <button class="btn btn-primary" id="btnVco1Next">Siguiente →</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-draft" data-save-vco-draft>💾 Continuar después</button>
+    </section>
+
+    <!-- VCO PASO 2 -->
+    <section id="screen-vco2" class="screen">
+      <div class="step-head"><span class="step-num">2 de 3</span><h2>VCO · Pasos a verificar</h2><p>Seleccione 3 pasos (sin repetir)</p></div>
+      <div id="vcoPasosList"></div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-nav="vco1">← Volver</button>
+        <button class="btn btn-primary" id="btnVco2Next">Siguiente →</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-draft" data-save-vco-draft>💾 Continuar después</button>
+    </section>
+
+    <!-- VCO PASO 3 -->
+    <section id="screen-vco3" class="screen">
+      <div class="step-head"><span class="step-num">3 de 3</span><h2>VCO · Revisar y enviar</h2><p>Revise antes de compartir</p></div>
+      <div id="vcoResumen" class="card resumen"></div>
+      <div class="card">
+        <label>¿Se debiera realizar una observación de seguimiento a este trabajador en un futuro cercano? <span class="req">*</span>
+          <select id="vcoSeguimiento">
+            <option value="No particularmente">No particularmente</option>
+            <option value="Si, por la criticidad de la tarea">Si, por la criticidad de la tarea</option>
+            <option value="Si, debido a reiteración de desviación">Si, debido a reiteración de desviación</option>
+          </select>
+        </label>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-nav="vco2">← Volver</button>
+        <button class="btn btn-primary btn-big" id="btnVcoEnviar"><span class="ico">➤</span> Enviar VCO</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-draft" data-save-vco-draft>💾 Continuar después</button>
+      <p class="auto-save">Se guarda automáticamente en este celular.</p>
+    </section>
+    <!-- GUARDADOS -->
+    <section id="screen-saved" class="screen">
+      <div class="step-head"><h2>VCC guardados</h2><p>Documentos creados en este celular</p></div>
+      <div id="savedList"></div>
+      <div class="step-actions"><button class="btn btn-ghost" data-nav="home">← Inicio</button></div>
+    </section>
+
+    <!-- PERSONAL -->
+    <section id="screen-personal" class="screen">
+      <div class="step-head"><h2>Planilla de personal</h2><p>Nombre · Cargo · Turno</p></div>
+      <div class="card">
+        <button id="btnImportPersonal" class="btn btn-primary btn-big"><span class="ico">📥</span> Actualizar personal</button>
+        <p class="hint">Toque el archivo que envió el supervisor por WhatsApp.</p>
+        <input type="file" id="filePersonal" accept=".csv,.json,.txt,text/csv,application/json" hidden>
+        <button id="btnAddPerson" class="btn btn-outline">＋ Agregar una persona</button>
+      </div>
+      <div id="personalSearchBox" class="card hidden">
+        <label>Buscar persona<input type="search" id="personalSearch" placeholder="Nombre o cargo"></label>
+      </div>
+      <div id="personalList"></div>
+      <div class="step-actions"><button class="btn btn-ghost" data-nav="home">← Inicio</button></div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="screen-settings" class="screen">
+      <div class="step-head"><h2>Ajustes</h2><p>Planilla y conexión opcional</p></div>
+      <div class="card">
+        <h3>Planilla de personal</h3>
+        <p class="hint">Puede actualizarla con un archivo por WhatsApp (sin internet) o, si lo configura una sola vez, directamente desde MyG.</p>
+        <button id="btnSettingsImport" class="btn btn-primary">📥 Actualizar personal</button>
+        <button id="btnSyncNow" class="btn btn-outline hidden">🔄 Traer personal de MyG</button>
+        <p id="syncInfo" class="hint"></p>
+      </div>
+      <div class="card">
+        <h3>Catálogos VCO (ART, tareas y procedimientos)</h3>
+        <p class="hint">Actualiza los pasos de ART, riesgos, controles, tareas pendientes y procedimientos respaldados desde MyG. Funciona sin internet.</p>
+        <button id="btnRefreshCatalogs" class="btn btn-primary">📥 Actualizar catálogos de MyG</button>
+        <p id="catalogInfo" class="hint"></p>
+      </div>
+      <div class="card">
+        <h3>Conexión opcional con MyG</h3>
+        <p class="hint">Solo la configura el supervisor una vez. Si no hay internet, la app sigue funcionando igual.</p>
+        <label>Dirección de MyG<input type="url" id="cfgUrl" placeholder="https://myg-prod.vercel.app"></label>
+        <label>Clave de personal<input type="text" id="cfgToken" placeholder="Pegue la clave que entrega el supervisor" autocomplete="off"></label>
+        <div class="row-2">
+          <button id="btnSaveCfg" class="btn btn-primary">Guardar</button>
+          <button id="btnTestCfg" class="btn btn-outline">Probar</button>
+        </div>
+        <button id="btnShowQr" class="btn btn-outline hidden">📱 Mostrar QR para otros celulares</button>
+        <div id="qrBox" class="hidden"></div>
+      </div>
+      <div class="card">
+        <h3>Instalar en el celular</h3>
+        <p class="hint">Android: menú del navegador → «Instalar aplicación». iPhone: Compartir → «Agregar a pantalla de inicio». Funciona sin internet.</p>
+      </div>
+      <div class="step-actions"><button class="btn btn-ghost" data-nav="home">← Inicio</button></div>
+    </section>
+  </main>
+
+  <nav class="bottombar">
+    <button data-nav="home" class="active"><span>🏠</span>Inicio</button>
+    <button id="btnNavNew"><span>📝</span>VCC</button>
+    <button id="btnNavNewVCO"><span>✅</span>VCO</button>
+    <button data-nav="saved"><span>📁</span>Guardados</button>
+    <button data-nav="personal"><span>👥</span>Personal</button>
+  </nav>
+
+  <!--Modal genérico-->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/personal.js"></script>
+  <script src="js/catalogs.js"></script>
+  <script src="js/docx.js"></script>
+  <script src="js/vco-docx.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

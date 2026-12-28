@@ -1,0 +1,80 @@
+[
+  {
+    "id": 21,
+    "code": "SGI-REG/SS0_302",
+    "nombre": "Maniobras izaje camión pluma",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 22,
+    "code": "SG-REG/SS0_328",
+    "nombre": "Soldadura al arco eléctrico",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 23,
+    "code": "SGI-REG/SS0_303",
+    "nombre": "Apoyo en Maniobras de izaje de Carga",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 24,
+    "code": "SGI-REG/SS0_304",
+    "nombre": "Aislacion y Bloqueo",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 25,
+    "code": "SGI-REG/SS0_305",
+    "nombre": "Carga y Recarga de Combustible",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 26,
+    "code": "SG-REG/SS0_306",
+    "nombre": "Trabajos en Altura Física",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 27,
+    "code": "SG-REG/SSO_307",
+    "nombre": "Trabajo en Altura Física sobre Estructura Existente",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 28,
+    "code": "SG-REG/SS0_309",
+    "nombre": "Operación de Excavadora",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 29,
+    "code": "SG-REG/SS0_310",
+    "nombre": "Conducción de vehículo y traslado de personal",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 30,
+    "code": "SG-REG/SS0_332",
+    "nombre": "Obras Civiles Hormigonado",
+    "fechaRespaldo": "2026-04-06"
+  },
+  {
+    "id": 31,
+    "code": "SGI-REG/SS0_334",
+    "nombre": "Recepción, Almacenamiento y Control Sustancias Peligrosas",
+    "fechaRespaldo": "2026-07-20"
+  },
+  {
+    "id": 32,
+    "code": "SG-REG/SS0_335",
+    "nombre": "Retiro y reposición de cierre perimetral",
+    "fechaRespaldo": "2026-09-24"
+  },
+  {
+    "id": 33,
+    "code": "SG-REG/SS0_336",
+    "nombre": "Armado, uso y desarme de andamios",
+    "fechaRespaldo": "2026-09-24"
+  }
+]

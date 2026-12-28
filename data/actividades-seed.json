@@ -1,0 +1,146 @@
+[
+  {
+    "id": 46,
+    "code": "PROG-0028",
+    "name": "Demolición de concreto de cámara en remolienda",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 80
+  },
+  {
+    "id": 47,
+    "code": "PROG-0029",
+    "name": "Retiro de escombros de cámara en remolienda",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 48,
+    "code": "PROG-0030",
+    "name": "Instalación de plataforma de acceso",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 30
+  },
+  {
+    "id": 49,
+    "code": "PROG-0031",
+    "name": "Instalación de plataformas para mantención de bombas",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 50,
+    "code": "PROG-0032",
+    "name": "Preparación de terreno",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 51,
+    "code": "PROG-0033",
+    "name": "Instalación de pasarela en espesador de cobre",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 52,
+    "code": "PROG-0034",
+    "name": "Instalación de escalera de acceso a espesador de cobre",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 53,
+    "code": "PROG-0035",
+    "name": "Retiro de protecciones en cabezal de correa existente",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 54,
+    "code": "PROG-0036",
+    "name": "Instalación de protecciones en cabezal de correa",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 55,
+    "code": "PROG-0037",
+    "name": "Replanteo y marcaje",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 56,
+    "code": "PROG-0038",
+    "name": "Excavación de zanja para instalación",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 57,
+    "code": "PROG-0039",
+    "name": "Armado e instalación de encofrado",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 58,
+    "code": "PROG-0040",
+    "name": "Instalación de cadenas para enfierradura",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 59,
+    "code": "PROG-0041",
+    "name": "Hormigonado de fundaciones",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 60,
+    "code": "PROG-0042",
+    "name": "Curado de fundaciones",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 61,
+    "code": "PROG-0043",
+    "name": "Recepción y traslado de barandas",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 62,
+    "code": "PROG-0044",
+    "name": "Instalación de barandas",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  },
+  {
+    "id": 63,
+    "code": "PROG-0045",
+    "name": "Retiro de baranda preexistentes",
+    "category": "programada",
+    "status": "pendiente",
+    "completed_percent": 0
+  }
+]
