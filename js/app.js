@@ -398,13 +398,14 @@
         rec.docxName = fileName();
         rec.generatedAt = Date.now();
         await DB.put('registros', rec);
+        triggerDownload(blob, rec.docxName);
         btn.disabled = false;
-        btn.innerHTML = '<span class="ico">➤</span> Enviar';
+        btn.innerHTML = '<span class="ico">💾</span> Guardar Word';
         documentoListoModal(blob, rec.docxName);
       } catch (e) {
         console.error(e);
         btn.disabled = false;
-        btn.innerHTML = '<span class="ico">➤</span> Enviar';
+        btn.innerHTML = '<span class="ico">💾</span> Guardar Word';
         toast('No se pudo generar el documento: ' + e.message, 6000);
       }
     };
@@ -417,133 +418,10 @@
   }
   function documentoListoModal(blob, name) {
     modal('Documento listo', `
-      <p>Se generó <strong>${esc(name)}</strong> y quedó guardado en <strong>Guardados</strong>.</p>
-      <p><strong>1.</strong> Toca <strong>Compartir archivo Word</strong>.<br>
-      <strong>2.</strong> En el menú del celular elige <strong>WhatsApp</strong>.<br>
-      <strong>3.</strong> Elige el contacto o grupo y toca <strong>Enviar</strong>.</p>
-      <p class="hint">Para adjuntarlo manualmente: primero <strong>Guardar en Descargas</strong>, luego en WhatsApp toca 📎 → Documentos.</p>`, [
-      { label: 'Compartir archivo Word', cls: 'btn-primary', onClick: () => { shareDocx(blob, name); } },
-      { label: 'Guardar en Descargas', cls: 'btn-outline', onClick: () => { triggerDownload(blob, name); toast('Descargando Word en la carpeta Descargas', 4000); } },
-      { label: 'Volver al inicio', cls: 'btn-ghost', onClick: () => { closeModal(); go('home'); } }
-    ]);
-  }
-  async function shareDocx(blob, name) {
-    const diag = [];
-    // En el APK (Capacitor) compartir el archivo nativamente con WhatsApp
-    const Cap = window.Capacitor;
-    if (Cap && Cap.Plugins && Cap.Plugins.Share && Cap.Plugins.Filesystem) {
-      try {
-        const b64 = await new Promise((res, rej) => {
-          const fr = new FileReader();
-          fr.onload = () => res(String(fr.result).split(',')[1]);
-          fr.onerror = () => rej(fr.error);
-          fr.readAsDataURL(blob);
-        });
-        const saved = await Cap.Plugins.Filesystem.writeFile({ path: name, data: b64, directory: 'CACHE' });
-        await Cap.Plugins.Share.share({ title: 'VCC · Verificación Controles Críticos', files: [saved.uri] });
-        return;
-      } catch (e) {
-        if (e && /cancel/i.test(String(e.message || ''))) return;
-        diag.push('Capacitor error: ' + (e && e.message ? e.message : String(e)));
-      }
-    }
-    // Compartir SOLO el archivo (sin title/text, porque WhatsApp puede enviar solo el texto).
-    // No bloquear por canShare=false: en Android a veces canShare da falso negativo y share funciona.
-    const fileDocx = new File([blob], name, { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-    const fileOctet = new File([blob], name, { type: 'application/octet-stream' });
-    diag.push('secureContext=' + window.isSecureContext + ' | share=' + (typeof navigator.share) + ' | canShare=' + (typeof navigator.canShare));
-    try {
-      const pp = document.permissionsPolicy || document.featurePolicy;
-      diag.push('web-share policy=' + (pp ? String(pp.allowsFeature('web-share')) : 'n/a'));
-    } catch (e) { diag.push('web-share policy error=' + (e && e.name ? e.name : '')); }
-    diag.push('focus=' + document.hasFocus() + ' | userActivation=' + (navigator.userActivation ? navigator.userActivation.isActive : 'n/a') + ' | standalone=' + window.matchMedia('(display-mode: standalone)').matches);
-    diag.push('ua=' + navigator.userAgent);
-    if (!navigator.share) {
-      diag.push('navigator.share no existe en este navegador (abre desde Chrome o el icono instalado).');
-      fallbackWhatsApp(blob, name, diag.join('\n'));
-      return;
-    }
-    try { diag.push('canShare(docx)=' + (navigator.canShare ? String(navigator.canShare({ files: [fileDocx] })) : 'n/a')); } catch (e) { diag.push('canShare(docx) lanzo: ' + (e && e.name ? e.name : '') + ' ' + (e && e.message ? e.message : '')); }
-    try { diag.push('canShare(octet)=' + (navigator.canShare ? String(navigator.canShare({ files: [fileOctet] })) : 'n/a')); } catch (e) { diag.push('canShare(octet) lanzo: ' + (e && e.name ? e.name : '') + ' ' + (e && e.message ? e.message : '')); }
-
-    // Intento 1: llamado directo y sincrono desde el clic del boton (gesto vigente), MIME oficial .docx
-    try {
-      await navigator.share({ files: [fileDocx] });
-      return;
-    } catch (e) {
-      const nm = e && e.name ? e.name : 'Error';
-      const ms = e && e.message ? e.message : String(e);
-      diag.push('Intento 1 (docx): ' + nm + ' - ' + ms);
-      if (nm === 'AbortError') return; // el usuario cerro el menu de compartir
-      // Permission denied consume el gesto del usuario: reintentar no puede abrir el menu.
-      // Solo reintentar con octet-stream cuando el fallo fue de tipo/MIME.
-      if (nm !== 'NotAllowedError' && nm !== 'SecurityError') {
-        try {
-          await navigator.share({ files: [fileOctet] });
-          return;
-        } catch (e2) {
-          const nm2 = e2 && e2.name ? e2.name : 'Error';
-          const ms2 = e2 && e2.message ? e2.message : String(e2);
-          diag.push('Intento 2 (octet): ' + nm2 + ' - ' + ms2);
-          if (nm2 === 'AbortError') return;
-        }
-      }
-    }
-    fallbackWhatsApp(blob, name, diag.join('\n'));
-  }
-  function openWhatsAppDirect() {
-    // Abrir la app WhatsApp instalada en Android sin pasar por wa.me (pagina web)
-    let leftForApp = false;
-    const onLeave = () => { leftForApp = true; };
-    window.addEventListener('pagehide', onLeave);
-    document.addEventListener('visibilitychange', onLeave);
-    const launch = (href) => {
-      const a = document.createElement('a');
-      a.href = href; a.style.display = 'none';
-      document.body.appendChild(a);
-      try { a.click(); } catch (e) {}
-      a.remove();
-    };
-    launch('intent://send/#Intent;scheme=whatsapp;package=com.whatsapp;end');
-    setTimeout(() => {
-      window.removeEventListener('pagehide', onLeave);
-      document.removeEventListener('visibilitychange', onLeave);
-      if (!leftForApp && document.visibilityState === 'visible') launch('whatsapp://send');
-    }, 1500);
-  }
-  function copyDiagText(txt) {
-    const ta = document.getElementById('diagShareBox');
-    const value = ta ? ta.value : txt;
-    const done = () => toast('Diagnóstico copiado. Pégalo en el chat.', 4500);
-    const legacy = () => {
-      try {
-        const aux = document.createElement('textarea');
-        aux.value = value; aux.style.position = 'fixed'; aux.style.left = '-9999px';
-        document.body.appendChild(aux); aux.focus(); aux.select();
-        const ok = document.execCommand('copy');
-        aux.remove();
-        if (ok) { done(); return; }
-      } catch (e) {}
-      toast('Abre «Detalle técnico» y mantén presionado el texto para copiarlo.', 5000);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(done).catch(legacy);
-    else legacy();
-  }
-  function fallbackWhatsApp(blob, name, diagText) {
-    const info = diagText || '';
-    modal('Enviar el Word en WhatsApp', `
-      <p>Tu navegador bloqueó el menú automático de compartir. El archivo <strong>${esc(name)}</strong> se descarga para adjuntarlo desde WhatsApp:</p>
-      <p><strong>1.</strong> Toca abajo <strong>Guardar Word en Descargas</strong>.<br>
-      <strong>2.</strong> Toca <strong>Abrir WhatsApp</strong> (abre la app, sin texto) y entra a tu contacto o grupo.<br>
-      <strong>3.</strong> Toca el clip 📎 → <strong>Documentos</strong> → elige <strong>${esc(name)}</strong> (sale el primero arriba) → <strong>Enviar</strong>.</p>
-      <details style="margin-top:8px"><summary style="font-size:13px;color:#555;cursor:pointer"><strong>Detalle técnico (tocar para ver)</strong></summary>
-        <textarea id="diagShareBox" readonly style="width:100%;height:130px;font-size:11px;margin-top:6px;padding:6px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box">${esc(info)}</textarea>
-      </details>`, [
-      { label: '1. Guardar Word en Descargas', cls: 'btn-primary', onClick: () => { triggerDownload(blob, name); toast('Descargando Word en la carpeta Descargas', 4000); } },
-      { label: '2. Abrir WhatsApp', cls: 'btn-outline', onClick: () => { openWhatsAppDirect(); } },
-      { label: 'Reintentar compartir archivo', cls: 'btn-outline', onClick: () => { shareDocx(blob, name); } },
-      { label: 'Copiar diagnóstico', cls: 'btn-outline', onClick: () => { copyDiagText(info); } },
-      { label: 'Cerrar', cls: 'btn-ghost' }
+      <p>Se guardó el archivo <strong>${esc(name)}</strong> en la carpeta <strong>Descargas</strong> y también en <strong>Guardados</strong> de la app.</p>
+      <p class="hint">Para enviarlo, adjúntalo manualmente desde la carpeta Descargas con la app que uses (por ejemplo WhatsApp: 📎 → Documentos).</p>`, [
+      { label: 'Volver a guardar Word', cls: 'btn-outline', onClick: () => { triggerDownload(blob, name); toast('Descargando Word en la carpeta Descargas', 4000); } },
+      { label: 'Volver al inicio', cls: 'btn-primary', onClick: () => { closeModal(); go('home'); } }
     ]);
   }
 
@@ -560,10 +438,9 @@
       const sub = tipo === 'VCO' ? `${r.docxBlob ? 'Documento listo' : 'Borrador'} · ${esc(r.observado||'sin observado')}` : `${r.docxBlob ? 'Documento listo' : 'Borrador'} · ${(r.participantes || []).filter(p => p.nombre.trim()).length} participantes`;
       const openAttr = tipo==='VCO' ? 'data-vco-open' : 'data-saved-open';
       const dlAttr = tipo==='VCO' ? 'data-vco-dl' : 'data-saved-dl';
-      const shAttr = tipo==='VCO' ? 'data-vco-share' : 'data-saved-share';
       const delAttr = tipo==='VCO' ? 'data-vco-del' : 'data-saved-del';
       return `<div class="list-item"><div><strong>${label}</strong><small>${sub}</small></div><div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:64%">
-          ${r.docxBlob ? `<button class="btn btn-primary" ${shAttr}="${esc(r.id)}">Compartir</button><button class="btn btn-outline" style="width:auto;margin-top:0" ${dlAttr}="${esc(r.id)}">Descargar</button>` : `<button class="btn btn-outline" style="width:auto;margin-top:0" ${openAttr}="${esc(r.id)}">Abrir</button>`}
+          ${r.docxBlob ? `<button class="btn btn-outline" style="width:auto;margin-top:0" ${dlAttr}="${esc(r.id)}">Descargar</button>` : `<button class="btn btn-outline" style="width:auto;margin-top:0" ${openAttr}="${esc(r.id)}">Abrir</button>`}
           <button class="btn btn-danger" ${delAttr}="${esc(r.id)}">Borrar</button></div></div>`;
     }).join('');
   }
@@ -920,13 +797,14 @@
       vcoRec.docxName = name || vcoFilename(vcoRec);
       vcoRec.updatedAt = Date.now();
       await DB.put('vco_registros', { ...vcoRec });
+      triggerDownload(blob, vcoRec.docxName);
       documentoListoModal(blob, vcoRec.docxName);
       await refreshHome();
     } catch (err) {
       console.error(err);
       toast('No se pudo generar el VCO: ' + (err.message || err));
     } finally {
-      btn.disabled = false; btn.innerHTML = '<span class="ico">➤</span> Enviar VCO';
+      btn.disabled = false; btn.innerHTML = '<span class="ico">💾</span> Guardar Word';
     }
   }
   function bind() {
@@ -1044,10 +922,7 @@
     $('#savedList').addEventListener('click', async (e) => {
       const del = e.target.closest('[data-saved-del]'); const dl = e.target.closest('[data-saved-dl]'); const open = e.target.closest('[data-saved-open]');
       const vdel = e.target.closest('[data-vco-del]'); const vdl = e.target.closest('[data-vco-dl]'); const vopen = e.target.closest('[data-vco-open]');
-      const sh = e.target.closest('[data-saved-share]'); const vsh = e.target.closest('[data-vco-share]');
-      if (sh) { const r = await DB.get('registros', sh.dataset.savedShare); if (r && r.docxBlob) shareDocx(r.docxBlob, r.docxName || 'VCC.docx'); }
-      else if (vsh) { const r = await DB.get('vco_registros', vsh.dataset.vcoShare); if (r && r.docxBlob) shareDocx(r.docxBlob, r.docxName || 'VCO.docx'); }
-      else if (del) { const id = del.dataset.savedDel; modal('Borrar registro', '<p>¿Quiere borrar este VCC de este celular?</p>', [{ label: 'Cancelar', cls: 'btn-ghost' }, { label: 'Borrar', cls: 'btn-danger', onClick: async () => { await DB.del('registros', id); renderSaved(); refreshHome(); toast('Registro borrado'); } }]); }
+      if (del) { const id = del.dataset.savedDel; modal('Borrar registro', '<p>¿Quiere borrar este VCC de este celular?</p>', [{ label: 'Cancelar', cls: 'btn-ghost' }, { label: 'Borrar', cls: 'btn-danger', onClick: async () => { await DB.del('registros', id); renderSaved(); refreshHome(); toast('Registro borrado'); } }]); }
       else if (dl) { const r = await DB.get('registros', dl.dataset.savedDl); if (r && r.docxBlob) triggerDownload(r.docxBlob, r.docxName || 'VCC.docx'); }
       else if (open) { const r = await DB.get('registros', open.dataset.savedOpen); if (r) { rec = r; rec.hallazgos = rec.hallazgos && rec.hallazgos.length ? rec.hallazgos : [blankHallazgo(), blankHallazgo()]; go('step1'); } }
       else if (vdel) { const id = vdel.dataset.vcoDel; modal('Borrar registro', '<p>¿Quiere borrar este VCO de este celular?</p>', [{ label: 'Cancelar', cls: 'btn-ghost' }, { label: 'Borrar', cls: 'btn-danger', onClick: async () => { await DB.del('vco_registros', id); renderSaved(); refreshHome(); toast('Registro borrado'); } }]); }

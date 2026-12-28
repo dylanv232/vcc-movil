@@ -1,4 +1,4 @@
-const CACHE = 'vcc-movil-v13';
+const CACHE = 'vcc-movil-v14';
 const ASSETS = [
   './',
   './index.html',
