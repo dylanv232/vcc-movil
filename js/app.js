@@ -452,6 +452,12 @@
     const fileDocx = new File([blob], name, { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
     const fileOctet = new File([blob], name, { type: 'application/octet-stream' });
     diag.push('secureContext=' + window.isSecureContext + ' | share=' + (typeof navigator.share) + ' | canShare=' + (typeof navigator.canShare));
+    try {
+      const pp = document.permissionsPolicy || document.featurePolicy;
+      diag.push('web-share policy=' + (pp ? String(pp.allowsFeature('web-share')) : 'n/a'));
+    } catch (e) { diag.push('web-share policy error=' + (e && e.name ? e.name : '')); }
+    diag.push('focus=' + document.hasFocus() + ' | userActivation=' + (navigator.userActivation ? navigator.userActivation.isActive : 'n/a') + ' | standalone=' + window.matchMedia('(display-mode: standalone)').matches);
+    diag.push('ua=' + navigator.userAgent);
     if (!navigator.share) {
       diag.push('navigator.share no existe en este navegador (abre desde Chrome o el icono instalado).');
       fallbackWhatsApp(blob, name, diag.join('\n'));
@@ -469,19 +475,41 @@
       const ms = e && e.message ? e.message : String(e);
       diag.push('Intento 1 (docx): ' + nm + ' - ' + ms);
       if (nm === 'AbortError') return; // el usuario cerro el menu de compartir
-    }
-
-    // Intento 2: mismo archivo .docx pero con MIME generico octet-stream
-    try {
-      await navigator.share({ files: [fileOctet] });
-      return;
-    } catch (e) {
-      const nm = e && e.name ? e.name : 'Error';
-      const ms = e && e.message ? e.message : String(e);
-      diag.push('Intento 2 (octet): ' + nm + ' - ' + ms);
-      if (nm === 'AbortError') return;
+      // Permission denied consume el gesto del usuario: reintentar no puede abrir el menu.
+      // Solo reintentar con octet-stream cuando el fallo fue de tipo/MIME.
+      if (nm !== 'NotAllowedError' && nm !== 'SecurityError') {
+        try {
+          await navigator.share({ files: [fileOctet] });
+          return;
+        } catch (e2) {
+          const nm2 = e2 && e2.name ? e2.name : 'Error';
+          const ms2 = e2 && e2.message ? e2.message : String(e2);
+          diag.push('Intento 2 (octet): ' + nm2 + ' - ' + ms2);
+          if (nm2 === 'AbortError') return;
+        }
+      }
     }
     fallbackWhatsApp(blob, name, diag.join('\n'));
+  }
+  function openWhatsAppDirect() {
+    // Abrir la app WhatsApp instalada en Android sin pasar por wa.me (pagina web)
+    let leftForApp = false;
+    const onLeave = () => { leftForApp = true; };
+    window.addEventListener('pagehide', onLeave);
+    document.addEventListener('visibilitychange', onLeave);
+    const launch = (href) => {
+      const a = document.createElement('a');
+      a.href = href; a.style.display = 'none';
+      document.body.appendChild(a);
+      try { a.click(); } catch (e) {}
+      a.remove();
+    };
+    launch('intent://send/#Intent;scheme=whatsapp;package=com.whatsapp;end');
+    setTimeout(() => {
+      window.removeEventListener('pagehide', onLeave);
+      document.removeEventListener('visibilitychange', onLeave);
+      if (!leftForApp && document.visibilityState === 'visible') launch('whatsapp://send');
+    }, 1500);
   }
   function copyDiagText(txt) {
     const ta = document.getElementById('diagShareBox');
@@ -503,16 +531,16 @@
   }
   function fallbackWhatsApp(blob, name, diagText) {
     const info = diagText || '';
-    modal('Adjuntar el Word en WhatsApp', `
-      <p>No se abrió el menú automático de compartir. El archivo <strong>${esc(name)}</strong> se envía igual así:</p>
+    modal('Enviar el Word en WhatsApp', `
+      <p>Tu navegador bloqueó el menú automático de compartir. El archivo <strong>${esc(name)}</strong> se descarga para adjuntarlo desde WhatsApp:</p>
       <p><strong>1.</strong> Toca abajo <strong>Guardar Word en Descargas</strong>.<br>
-      <strong>2.</strong> Toca <strong>Abrir WhatsApp</strong> y entra a tu contacto o grupo.<br>
+      <strong>2.</strong> Toca <strong>Abrir WhatsApp</strong> (abre la app, sin texto) y entra a tu contacto o grupo.<br>
       <strong>3.</strong> Toca el clip 📎 → <strong>Documentos</strong> → elige <strong>${esc(name)}</strong> (sale el primero arriba) → <strong>Enviar</strong>.</p>
       <details style="margin-top:8px"><summary style="font-size:13px;color:#555;cursor:pointer"><strong>Detalle técnico (tocar para ver)</strong></summary>
-        <textarea id="diagShareBox" readonly style="width:100%;height:120px;font-size:11px;margin-top:6px;padding:6px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box">${esc(info)}</textarea>
+        <textarea id="diagShareBox" readonly style="width:100%;height:130px;font-size:11px;margin-top:6px;padding:6px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box">${esc(info)}</textarea>
       </details>`, [
       { label: '1. Guardar Word en Descargas', cls: 'btn-primary', onClick: () => { triggerDownload(blob, name); toast('Descargando Word en la carpeta Descargas', 4000); } },
-      { label: '2. Abrir WhatsApp (sin texto)', cls: 'btn-outline', onClick: () => { window.open('https://wa.me/', '_blank', 'noopener'); } },
+      { label: '2. Abrir WhatsApp', cls: 'btn-outline', onClick: () => { openWhatsAppDirect(); } },
       { label: 'Reintentar compartir archivo', cls: 'btn-outline', onClick: () => { shareDocx(blob, name); } },
       { label: 'Copiar diagnóstico', cls: 'btn-outline', onClick: () => { copyDiagText(info); } },
       { label: 'Cerrar', cls: 'btn-ghost' }
