@@ -428,6 +428,7 @@
     ]);
   }
   async function shareDocx(blob, name) {
+    const diag = [];
     // En el APK (Capacitor) compartir el archivo nativamente con WhatsApp
     const Cap = window.Capacitor;
     if (Cap && Cap.Plugins && Cap.Plugins.Share && Cap.Plugins.Filesystem) {
@@ -443,37 +444,77 @@
         return;
       } catch (e) {
         if (e && /cancel/i.test(String(e.message || ''))) return;
-        console.warn('No se pudo compartir nativamente:', e);
+        diag.push('Capacitor error: ' + (e && e.message ? e.message : String(e)));
       }
     }
-    // Importante: compartir SOLO el archivo (sin title/text, porque WhatsApp puede enviar solo el texto)
-    // y llamarlo directo desde el clic del botón (gesto del usuario vigente).
-    const file = new File([blob], name, { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-    if (navigator.share) {
-      let can = true;
-      try { if (navigator.canShare) can = navigator.canShare({ files: [file] }); } catch (e) { can = true; }
-      if (can) {
-        try {
-          await navigator.share({ files: [file] });
-          return;
-        } catch (e) {
-          if (e && e.name === 'AbortError') return; // el usuario canceló
-          console.warn('navigator.share no pudo abrir el menú:', e);
-        }
-      }
+    // Compartir SOLO el archivo (sin title/text, porque WhatsApp puede enviar solo el texto).
+    // No bloquear por canShare=false: en Android a veces canShare da falso negativo y share funciona.
+    const fileDocx = new File([blob], name, { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    const fileOctet = new File([blob], name, { type: 'application/octet-stream' });
+    diag.push('secureContext=' + window.isSecureContext + ' | share=' + (typeof navigator.share) + ' | canShare=' + (typeof navigator.canShare));
+    if (!navigator.share) {
+      diag.push('navigator.share no existe en este navegador (abre desde Chrome o el icono instalado).');
+      fallbackWhatsApp(blob, name, diag.join('\n'));
+      return;
     }
-    fallbackWhatsApp(blob, name);
+    try { diag.push('canShare(docx)=' + (navigator.canShare ? String(navigator.canShare({ files: [fileDocx] })) : 'n/a')); } catch (e) { diag.push('canShare(docx) lanzo: ' + (e && e.name ? e.name : '') + ' ' + (e && e.message ? e.message : '')); }
+    try { diag.push('canShare(octet)=' + (navigator.canShare ? String(navigator.canShare({ files: [fileOctet] })) : 'n/a')); } catch (e) { diag.push('canShare(octet) lanzo: ' + (e && e.name ? e.name : '') + ' ' + (e && e.message ? e.message : '')); }
+
+    // Intento 1: llamado directo y sincrono desde el clic del boton (gesto vigente), MIME oficial .docx
+    try {
+      await navigator.share({ files: [fileDocx] });
+      return;
+    } catch (e) {
+      const nm = e && e.name ? e.name : 'Error';
+      const ms = e && e.message ? e.message : String(e);
+      diag.push('Intento 1 (docx): ' + nm + ' - ' + ms);
+      if (nm === 'AbortError') return; // el usuario cerro el menu de compartir
+    }
+
+    // Intento 2: mismo archivo .docx pero con MIME generico octet-stream
+    try {
+      await navigator.share({ files: [fileOctet] });
+      return;
+    } catch (e) {
+      const nm = e && e.name ? e.name : 'Error';
+      const ms = e && e.message ? e.message : String(e);
+      diag.push('Intento 2 (octet): ' + nm + ' - ' + ms);
+      if (nm === 'AbortError') return;
+    }
+    fallbackWhatsApp(blob, name, diag.join('\n'));
   }
-  function fallbackWhatsApp(blob, name) {
+  function copyDiagText(txt) {
+    const ta = document.getElementById('diagShareBox');
+    const value = ta ? ta.value : txt;
+    const done = () => toast('Diagnóstico copiado. Pégalo en el chat.', 4500);
+    const legacy = () => {
+      try {
+        const aux = document.createElement('textarea');
+        aux.value = value; aux.style.position = 'fixed'; aux.style.left = '-9999px';
+        document.body.appendChild(aux); aux.focus(); aux.select();
+        const ok = document.execCommand('copy');
+        aux.remove();
+        if (ok) { done(); return; }
+      } catch (e) {}
+      toast('Abre «Detalle técnico» y mantén presionado el texto para copiarlo.', 5000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(done).catch(legacy);
+    else legacy();
+  }
+  function fallbackWhatsApp(blob, name, diagText) {
+    const info = diagText || '';
     modal('Adjuntar el Word en WhatsApp', `
-      <p>No se abrió el menú automático de compartir. Puedes enviar el archivo <strong>${esc(name)}</strong> así:</p>
-      <p><strong>1.</strong> Toca abajo <strong>Guardar en Descargas</strong>.<br>
-      <strong>2.</strong> Toca <strong>Abrir WhatsApp</strong> (abre limpio, sin texto) y entra a tu contacto o grupo.<br>
+      <p>No se abrió el menú automático de compartir. El archivo <strong>${esc(name)}</strong> se envía igual así:</p>
+      <p><strong>1.</strong> Toca abajo <strong>Guardar Word en Descargas</strong>.<br>
+      <strong>2.</strong> Toca <strong>Abrir WhatsApp</strong> y entra a tu contacto o grupo.<br>
       <strong>3.</strong> Toca el clip 📎 → <strong>Documentos</strong> → elige <strong>${esc(name)}</strong> (sale el primero arriba) → <strong>Enviar</strong>.</p>
-      <p class="hint">No escribas el nombre en el cuadro de mensaje: eso envía solo texto y no el archivo.</p>`, [
-      { label: 'Guardar en Descargas', cls: 'btn-primary', onClick: () => { triggerDownload(blob, name); toast('Descargando Word en la carpeta Descargas', 4000); } },
+      <details style="margin-top:8px"><summary style="font-size:13px;color:#555;cursor:pointer"><strong>Detalle técnico (tocar para ver)</strong></summary>
+        <textarea id="diagShareBox" readonly style="width:100%;height:120px;font-size:11px;margin-top:6px;padding:6px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box">${esc(info)}</textarea>
+      </details>`, [
+      { label: '1. Guardar Word en Descargas', cls: 'btn-primary', onClick: () => { triggerDownload(blob, name); toast('Descargando Word en la carpeta Descargas', 4000); } },
+      { label: '2. Abrir WhatsApp (sin texto)', cls: 'btn-outline', onClick: () => { window.open('https://wa.me/', '_blank', 'noopener'); } },
       { label: 'Reintentar compartir archivo', cls: 'btn-outline', onClick: () => { shareDocx(blob, name); } },
-      { label: 'Abrir WhatsApp (sin texto)', cls: 'btn-outline', onClick: () => { window.open('https://wa.me/', '_blank', 'noopener'); } },
+      { label: 'Copiar diagnóstico', cls: 'btn-outline', onClick: () => { copyDiagText(info); } },
       { label: 'Cerrar', cls: 'btn-ghost' }
     ]);
   }
