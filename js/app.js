@@ -398,10 +398,9 @@
         rec.docxName = fileName();
         rec.generatedAt = Date.now();
         await DB.put('registros', rec);
-        triggerDownload(blob, rec.docxName);
         btn.disabled = false;
         btn.innerHTML = '<span class="ico">➤</span> Enviar';
-        await shareDocx(blob, rec.docxName);
+        documentoListoModal(blob, rec.docxName);
       } catch (e) {
         console.error(e);
         btn.disabled = false;
@@ -415,6 +414,18 @@
         { label: 'Volver a revisar', cls: 'btn-ghost' }
       ]);
     } else await proceed();
+  }
+  function documentoListoModal(blob, name) {
+    modal('Documento listo', `
+      <p>Se generó <strong>${esc(name)}</strong> y quedó guardado en <strong>Guardados</strong>.</p>
+      <p><strong>1.</strong> Toca <strong>Compartir archivo Word</strong>.<br>
+      <strong>2.</strong> En el menú del celular elige <strong>WhatsApp</strong>.<br>
+      <strong>3.</strong> Elige el contacto o grupo y toca <strong>Enviar</strong>.</p>
+      <p class="hint">Para adjuntarlo manualmente: primero <strong>Guardar en Descargas</strong>, luego en WhatsApp toca 📎 → Documentos.</p>`, [
+      { label: 'Compartir archivo Word', cls: 'btn-primary', onClick: () => { shareDocx(blob, name); } },
+      { label: 'Guardar en Descargas', cls: 'btn-outline', onClick: () => { triggerDownload(blob, name); toast('Descargando Word en la carpeta Descargas', 4000); } },
+      { label: 'Volver al inicio', cls: 'btn-ghost', onClick: () => { closeModal(); go('home'); } }
+    ]);
   }
   async function shareDocx(blob, name) {
     // En el APK (Capacitor) compartir el archivo nativamente con WhatsApp
@@ -435,25 +446,34 @@
         console.warn('No se pudo compartir nativamente:', e);
       }
     }
+    // Importante: compartir SOLO el archivo (sin title/text, porque WhatsApp puede enviar solo el texto)
+    // y llamarlo directo desde el clic del botón (gesto del usuario vigente).
     const file = new File([blob], name, { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-      try {
-        await navigator.share({ files: [file], title: 'VCC · Verificación Controles Críticos' });
-        return;
-      } catch (e) {
-        if (e && e.name === 'AbortError') return; // el usuario canceló
+    if (navigator.share) {
+      let can = true;
+      try { if (navigator.canShare) can = navigator.canShare({ files: [file] }); } catch (e) { can = true; }
+      if (can) {
+        try {
+          await navigator.share({ files: [file] });
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return; // el usuario canceló
+          console.warn('navigator.share no pudo abrir el menú:', e);
+        }
       }
     }
-    fallbackWhatsApp(name);
+    fallbackWhatsApp(blob, name);
   }
-  function fallbackWhatsApp(name) {
-    modal('Documento listo', `
-      <p>El archivo <strong>${esc(name)}</strong> quedó guardado en su celular.</p>
-      <p><strong>1.</strong> Toque «Abrir WhatsApp».<br>
-      <strong>2.</strong> Elija el contacto o grupo.<br>
-      <strong>3.</strong> Toque el clip 📎 → <strong>Documentos</strong> → seleccione <strong>${esc(name)}</strong> y envíe.</p>`, [
-      { label: 'Abrir WhatsApp', cls: 'btn-primary', onClick: () => { window.open('https://wa.me/?text=' + encodeURIComponent('VCC · Verificación Controles Críticos (' + name + ')'), '_blank'); } },
-      { label: 'Descargar de nuevo', cls: 'btn-outline', onClick: () => triggerDownload(rec.docxBlob, name) },
+  function fallbackWhatsApp(blob, name) {
+    modal('Adjuntar el Word en WhatsApp', `
+      <p>No se abrió el menú automático de compartir. Puedes enviar el archivo <strong>${esc(name)}</strong> así:</p>
+      <p><strong>1.</strong> Toca abajo <strong>Guardar en Descargas</strong>.<br>
+      <strong>2.</strong> Toca <strong>Abrir WhatsApp</strong> (abre limpio, sin texto) y entra a tu contacto o grupo.<br>
+      <strong>3.</strong> Toca el clip 📎 → <strong>Documentos</strong> → elige <strong>${esc(name)}</strong> (sale el primero arriba) → <strong>Enviar</strong>.</p>
+      <p class="hint">No escribas el nombre en el cuadro de mensaje: eso envía solo texto y no el archivo.</p>`, [
+      { label: 'Guardar en Descargas', cls: 'btn-primary', onClick: () => { triggerDownload(blob, name); toast('Descargando Word en la carpeta Descargas', 4000); } },
+      { label: 'Reintentar compartir archivo', cls: 'btn-outline', onClick: () => { shareDocx(blob, name); } },
+      { label: 'Abrir WhatsApp (sin texto)', cls: 'btn-outline', onClick: () => { window.open('https://wa.me/', '_blank', 'noopener'); } },
       { label: 'Cerrar', cls: 'btn-ghost' }
     ]);
   }
@@ -471,9 +491,10 @@
       const sub = tipo === 'VCO' ? `${r.docxBlob ? 'Documento listo' : 'Borrador'} · ${esc(r.observado||'sin observado')}` : `${r.docxBlob ? 'Documento listo' : 'Borrador'} · ${(r.participantes || []).filter(p => p.nombre.trim()).length} participantes`;
       const openAttr = tipo==='VCO' ? 'data-vco-open' : 'data-saved-open';
       const dlAttr = tipo==='VCO' ? 'data-vco-dl' : 'data-saved-dl';
+      const shAttr = tipo==='VCO' ? 'data-vco-share' : 'data-saved-share';
       const delAttr = tipo==='VCO' ? 'data-vco-del' : 'data-saved-del';
-      return `<div class="list-item"><div><strong>${label}</strong><small>${sub}</small></div><div>
-          ${r.docxBlob ? `<button class="btn btn-primary" ${dlAttr}="${esc(r.id)}">Descargar</button>` : `<button class="btn btn-outline" ${openAttr}="${esc(r.id)}">Abrir</button>`}
+      return `<div class="list-item"><div><strong>${label}</strong><small>${sub}</small></div><div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:64%">
+          ${r.docxBlob ? `<button class="btn btn-primary" ${shAttr}="${esc(r.id)}">Compartir</button><button class="btn btn-outline" style="width:auto;margin-top:0" ${dlAttr}="${esc(r.id)}">Descargar</button>` : `<button class="btn btn-outline" style="width:auto;margin-top:0" ${openAttr}="${esc(r.id)}">Abrir</button>`}
           <button class="btn btn-danger" ${delAttr}="${esc(r.id)}">Borrar</button></div></div>`;
     }).join('');
   }
@@ -830,11 +851,7 @@
       vcoRec.docxName = name || vcoFilename(vcoRec);
       vcoRec.updatedAt = Date.now();
       await DB.put('vco_registros', { ...vcoRec });
-      triggerDownload(blob, vcoRec.docxName);
-      modal('Documento listo', '<p>Se generó el VCO y se descargó en este dispositivo.</p><p class="hint">Si está disponible, se abrirá la opción de compartir por WhatsApp. Si no, adjunte el archivo descargado.</p>', [
-        { label: 'Compartir por WhatsApp', cls: 'btn-primary', onClick: () => shareDocx(blob, vcoRec.docxName) },
-        { label: 'Volver al inicio', cls: 'btn-ghost', onClick: () => go('home') }
-      ]);
+      documentoListoModal(blob, vcoRec.docxName);
       await refreshHome();
     } catch (err) {
       console.error(err);
@@ -958,7 +975,10 @@
     $('#savedList').addEventListener('click', async (e) => {
       const del = e.target.closest('[data-saved-del]'); const dl = e.target.closest('[data-saved-dl]'); const open = e.target.closest('[data-saved-open]');
       const vdel = e.target.closest('[data-vco-del]'); const vdl = e.target.closest('[data-vco-dl]'); const vopen = e.target.closest('[data-vco-open]');
-      if (del) { const id = del.dataset.savedDel; modal('Borrar registro', '<p>¿Quiere borrar este VCC de este celular?</p>', [{ label: 'Cancelar', cls: 'btn-ghost' }, { label: 'Borrar', cls: 'btn-danger', onClick: async () => { await DB.del('registros', id); renderSaved(); refreshHome(); toast('Registro borrado'); } }]); }
+      const sh = e.target.closest('[data-saved-share]'); const vsh = e.target.closest('[data-vco-share]');
+      if (sh) { const r = await DB.get('registros', sh.dataset.savedShare); if (r && r.docxBlob) shareDocx(r.docxBlob, r.docxName || 'VCC.docx'); }
+      else if (vsh) { const r = await DB.get('vco_registros', vsh.dataset.vcoShare); if (r && r.docxBlob) shareDocx(r.docxBlob, r.docxName || 'VCO.docx'); }
+      else if (del) { const id = del.dataset.savedDel; modal('Borrar registro', '<p>¿Quiere borrar este VCC de este celular?</p>', [{ label: 'Cancelar', cls: 'btn-ghost' }, { label: 'Borrar', cls: 'btn-danger', onClick: async () => { await DB.del('registros', id); renderSaved(); refreshHome(); toast('Registro borrado'); } }]); }
       else if (dl) { const r = await DB.get('registros', dl.dataset.savedDl); if (r && r.docxBlob) triggerDownload(r.docxBlob, r.docxName || 'VCC.docx'); }
       else if (open) { const r = await DB.get('registros', open.dataset.savedOpen); if (r) { rec = r; rec.hallazgos = rec.hallazgos && rec.hallazgos.length ? rec.hallazgos : [blankHallazgo(), blankHallazgo()]; go('step1'); } }
       else if (vdel) { const id = vdel.dataset.vcoDel; modal('Borrar registro', '<p>¿Quiere borrar este VCO de este celular?</p>', [{ label: 'Cancelar', cls: 'btn-ghost' }, { label: 'Borrar', cls: 'btn-danger', onClick: async () => { await DB.del('vco_registros', id); renderSaved(); refreshHome(); toast('Registro borrado'); } }]); }
